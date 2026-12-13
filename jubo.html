@@ -1,0 +1,1671 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+  <title>새에덴교회 모바일 주보 (2026년 12월 13일)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', '맑은 고딕', sans-serif;
+      background-color: #f3f4f6;
+      color: #1f2937;
+      font-size: 16.5px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      min-height: 100vh;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+      padding-bottom: 40px;
+    }
+    /* 최상단 헤더 */
+    .top-header {
+      background: linear-gradient(135deg, #14532d 0%, #166534 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 20px 16px 18px;
+    }
+    .denom {
+      font-size: 14px;
+      letter-spacing: 1px;
+      opacity: 0.9;
+      margin-bottom: 4px;
+    }
+    .church-title {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 4px;
+    }
+    .church-eng {
+      font-size: 11.5px;
+      letter-spacing: 1px;
+      opacity: 0.85;
+      margin-bottom: 10px;
+    }
+    .jubo-date {
+      display: inline-block;
+      background-color: rgba(255, 255, 255, 0.18);
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    /* 최상단 대분류 탭 */
+    .main-nav {
+      display: flex;
+      background-color: #ffffff;
+      border-bottom: 2px solid #e5e7eb;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .main-tab-btn {
+      flex: 1;
+      padding: 14px 6px;
+      border: none;
+      background: none;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #4b5563;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s;
+    }
+    .main-tab-btn.active {
+      color: #15803d;
+      border-bottom: 3px solid #15803d;
+      background-color: #f0fdf4;
+    }
+    /* 서브 내비게이션 (주보 1~4면) */
+    .sub-nav {
+      display: flex;
+      gap: 6px;
+      padding: 12px 14px;
+      background-color: #f9fafb;
+      border-bottom: 1px solid #e5e7eb;
+      overflow-x: auto;
+    }
+    .sub-tab-btn {
+      flex: 1;
+      min-width: 76px;
+      padding: 10px 8px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      background-color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      color: #374151;
+      cursor: pointer;
+      text-align: center;
+    }
+    .sub-tab-btn.active {
+      background-color: #15803d;
+      color: #ffffff;
+      border-color: #15803d;
+    }
+    /* 요일 내비게이션 (주간 아침묵상 7일) */
+    .day-nav {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      padding: 12px 10px;
+      background-color: #f9fafb;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .day-tab-btn {
+      padding: 9px 2px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      background-color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #374151;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.3;
+    }
+    .day-tab-btn span {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .day-tab-btn.active {
+      background-color: #1d4ed8;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+    /* 콘텐츠 섹션 제어 */
+    .main-section {
+      display: none;
+    }
+    .main-section.active {
+      display: block;
+    }
+    .sub-section {
+      display: none;
+      padding: 18px 16px;
+    }
+    .sub-section.active {
+      display: block;
+    }
+    .day-section {
+      display: none;
+      padding: 18px 16px;
+    }
+    .day-section.active {
+      display: block;
+    }
+    /* 카드 및 공통 UI */
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 18px 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+    }
+    .section-badge {
+      display: inline-block;
+      background-color: #dcfce7;
+      color: #166534;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .motto-box {
+      background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+      border: 1px solid #86efac;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .motto-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #15803d;
+      margin-bottom: 4px;
+    }
+    .motto-text {
+      font-size: 20px;
+      font-weight: 800;
+      color: #14532d;
+    }
+    .church-img-wrap {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 12px;
+    }
+    .church-img {
+      width: 100%;
+      height: auto;
+      max-height: 520px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+    .vision-list {
+      list-style: none;
+      margin-top: 10px;
+    }
+    .vision-list li {
+      padding: 7px 10px;
+      background-color: #f8fafc;
+      border-left: 4px solid #16a34a;
+      margin-bottom: 6px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 0 6px 6px 0;
+    }
+    .vision-2030 {
+      background-color: #fefce8;
+      border: 1px solid #fde047;
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+      margin: 14px 0;
+      font-weight: 700;
+      color: #854d0e;
+    }
+    .staff-box {
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-top: 14px;
+    }
+    .church-footer-info {
+      text-align: center;
+      font-size: 15px;
+      color: #4b5563;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed #d1d5db;
+    }
+    /* 예배순서 테이블 */
+    .worship-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+    }
+    .worship-table tr {
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .worship-table td {
+      padding: 11px 6px;
+      font-size: 16.5px;
+      vertical-align: middle;
+    }
+    .w-item {
+      font-weight: 700;
+      color: #111827;
+      width: 34%;
+    }
+    .w-detail {
+      color: #1f2937;
+      width: 42%;
+    }
+    .w-who {
+      text-align: right;
+      font-weight: 600;
+      color: #374151;
+      width: 24%;
+    }
+    .stand-mark {
+      color: #dc2626;
+      font-weight: 800;
+    }
+    /* 쇼츠 영상 반응형 카드 (9:16) */
+    .shorts-card {
+      background-color: #111827;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 18px;
+      text-align: center;
+      color: #ffffff;
+    }
+    .shorts-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #fde047;
+    }
+    .shorts-iframe-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 320px;
+      margin: 0 auto;
+      aspect-ratio: 9 / 16;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #000;
+    }
+    .shorts-iframe-wrap iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    /* 설교 요약 스타일 */
+    .sermon-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: #14532d;
+      margin-bottom: 4px;
+    }
+    .sermon-scripture {
+      font-size: 16px;
+      font-weight: 700;
+      color: #15803d;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #dcfce7;
+    }
+    .sermon-point {
+      font-size: 17.5px;
+      font-weight: 800;
+      color: #1e3a8a;
+      margin-top: 18px;
+      margin-bottom: 8px;
+    }
+    .sermon-text {
+      font-size: 16.5px;
+      line-height: 1.8;
+      color: #1f2937;
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+    .sermon-apply-box {
+      background-color: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 15px;
+      margin-top: 18px;
+    }
+    /* 4면 교회소식, 전도지, 헌금계좌 */
+    .news-item {
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #f3f4f6;
+      font-size: 16.5px;
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+    .news-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .evangelism-box {
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      border: 1px solid #93c5fd;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .evangelism-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #1e40af;
+      margin-bottom: 8px;
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .action-btn {
+      flex: 1;
+      min-width: 130px;
+      padding: 12px 10px;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-blue {
+      background-color: #2563eb;
+      color: #ffffff;
+    }
+    .btn-navy {
+      background-color: #1e3a8a;
+      color: #ffffff;
+    }
+    .btn-gray {
+      background-color: #4b5563;
+      color: #ffffff;
+    }
+    .btn-green {
+      background-color: #15803d;
+      color: #ffffff;
+    }
+    .account-box {
+      background-color: #fefce8;
+      border: 1px solid #fde047;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+    .account-num {
+      font-size: 20px;
+      font-weight: 800;
+      color: #111827;
+      margin: 8px 0 12px;
+    }
+    /* 아침묵상 전용 스타일 */
+    .qt-header {
+      border-bottom: 2px solid #dbeafe;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .qt-date {
+      font-size: 15px;
+      font-weight: 700;
+      color: #2563eb;
+      margin-bottom: 4px;
+    }
+    .qt-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: #1e3a8a;
+      margin-bottom: 8px;
+    }
+    .qt-verse-box {
+      background-color: #eff6ff;
+      border-left: 4px solid #2563eb;
+      padding: 12px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 16.5px;
+      font-weight: 600;
+      color: #1e3a8a;
+    }
+    .qt-body {
+      font-size: 17px;
+      line-height: 1.85;
+      color: #1f2937;
+      word-break: keep-all;
+    }
+    .qt-body p {
+      margin-bottom: 14px;
+    }
+    .sub-head {
+      display: block;
+      color: #1d4ed8;
+      font-weight: 800;
+      font-size: 17.5px;
+      margin-top: 18px;
+      margin-bottom: 6px;
+    }
+    .apply-prayer-box {
+      background-color: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 15px;
+      margin: 18px 0;
+      font-size: 16.5px;
+      line-height: 1.75;
+    }
+    .bible-read-box {
+      background-color: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 16px;
+    }
+    .bible-read-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #9a3412;
+      margin-bottom: 10px;
+    }
+    .yt-bible-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      background-color: #dc2626;
+      color: #ffffff;
+      font-size: 15.5px;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      border-radius: 8px;
+    }
+    .quiz-box {
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+    .quiz-q {
+      font-size: 16.5px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #1e293b;
+    }
+    .accordion-btn {
+      width: 100%;
+      padding: 13px;
+      background-color: #1e3a8a;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .accordion-panel {
+      display: none;
+      background-color: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 16px;
+      font-size: 16.5px;
+      line-height: 1.8;
+      color: #1e293b;
+    }
+    .accordion-panel.open {
+      display: block;
+    }
+    /* 성막형 기도 스타일 */
+    .tabernacle-wrap {
+      padding: 18px 16px;
+    }
+    .prayer-stage {
+      background-color: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-top: 4px solid #15803d;
+      border-radius: 12px;
+      padding: 18px 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .prayer-stage-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: #14532d;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #dcfce7;
+    }
+    .prayer-text {
+      font-size: 17px;
+      line-height: 1.85;
+      color: #1f2937;
+      word-break: keep-all;
+    }
+    .prayer-text p {
+      margin-bottom: 12px;
+    }
+    .intercession-sub {
+      font-weight: 800;
+      color: #15803d;
+      margin-top: 14px;
+      margin-bottom: 6px;
+      font-size: 17.5px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- 상단 헤더 -->
+  <header class="top-header">
+    <div class="denom">기독교대한성결교회</div>
+    <div class="church-title">새에덴교회</div>
+    <div class="church-eng">NEW EDEN EVANGELICAL HOLINESS CHURCH</div>
+    <div class="jubo-date">2026년 12월 13일 주일 주보</div>
+  </header>
+
+  <!-- 최상단 대분류 탭 -->
+  <nav class="main-nav">
+    <button type="button" class="main-tab-btn active" onclick="switchMainTab(this, 'tab_jubo')">📖 주일 주보</button>
+    <button type="button" class="main-tab-btn" onclick="switchMainTab(this, 'tab_qt')">☀️ 주간 아침묵상</button>
+    <button type="button" class="main-tab-btn" onclick="switchMainTab(this, 'tab_prayer')">🕊️ 성막형 기도</button>
+  </nav>
+
+  <!-- ==================== 1. 주일 주보 섹션 ==================== -->
+  <section id="tab_jubo" class="main-section active">
+    <div class="sub-nav">
+      <button type="button" class="sub-tab-btn active" onclick="switchSubTab(this, 'jubo_1')">1면 표지</button>
+      <button type="button" class="sub-tab-btn" onclick="switchSubTab(this, 'jubo_2')">2면 예배순서</button>
+      <button type="button" class="sub-tab-btn" onclick="switchSubTab(this, 'jubo_3')">3면 설교요약</button>
+      <button type="button" class="sub-tab-btn" onclick="switchSubTab(this, 'jubo_4')">4면 교회소식</button>
+    </div>
+
+    <!-- 1면 표지 -->
+    <div id="jubo_1" class="sub-section active">
+      <div class="motto-box">
+        <div class="motto-label">2026년 새에덴교회 표어</div>
+        <div class="motto-text">"하늘이 열리는 365일" (창 28:12)</div>
+      </div>
+
+      <div class="church-img-wrap">
+        <img src="성전.jpg" alt="새에덴교회 성전" class="church-img" onerror="this.style.display='none'">
+      </div>
+
+      <div class="audio-card" style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px; padding:12px 14px; margin:14px 0; text-align:center;">
+        <div style="font-size:15px; font-weight:bold; color:#15803d; margin-bottom:8px;">🎵 새에덴교회 로고송 듣기</div>
+        <audio controls loop style="width:100%; max-width:340px; height:38px;">
+          <source src="logosong.mp4" type="audio/mp4">
+          <source src="logosong.mp3" type="audio/mpeg">
+          브라우저가 오디오 재생을 지원하지 않습니다.
+        </audio>
+      </div>
+
+      <div class="card">
+        <div style="text-align:center; font-weight:800; color:#14532d; font-size:17px; margin-bottom:8px;">
+          예배 · 삶 · 2030 하나님 나라 · 열방
+        </div>
+        <ul class="vision-list">
+          <li>1) 복음의 능력을 회복하는 교회</li>
+          <li>2) 잃어버린 영혼을 구원하는 교회</li>
+          <li>3) 축복의 선교지로 영광을 돌리는 교회</li>
+          <li>4) 하나님의 역사를 기대하는 교회</li>
+        </ul>
+
+        <div class="vision-2030">
+          말씀과 성령의 능력으로 제자가 되어<br>
+          2030 비전을 이루는 생명의 공동체 (마28:18-20)
+        </div>
+
+        <div class="staff-box">
+          <div style="font-size:14px; color:#15803d; margin-bottom:6px;">[섬기는 분들]</div>
+          담임목사: 한상봉 | 전도사: 김진숙 | 협동장로: 이종대 | 반주자: 한예진
+        </div>
+
+        <div class="church-footer-info">
+          경기도 광주시 회안대로 102-5 (매산동)<br>
+          ☎ 010-4280-9934, 010-9891-9937
+        </div>
+      </div>
+    </div>
+
+    <!-- 2면 예배순서 -->
+    <div id="jubo_2" class="sub-section">
+      <div class="card">
+        <span class="section-badge">주일오전예배 · 오전 11시</span>
+        <div style="font-size:16px; font-weight:700; color:#374151; margin-bottom:10px;">사회 : 한상봉목사</div>
+        <table class="worship-table">
+          <tr>
+            <td class="w-item"><span class="stand-mark">※</span>묵 도</td>
+            <td class="w-detail"></td>
+            <td class="w-who">다같이</td>
+          </tr>
+          <tr>
+            <td class="w-item"><span class="stand-mark">※</span>경배찬송</td>
+            <td class="w-detail">64장</td>
+            <td class="w-who">다같이</td>
+          </tr>
+          <tr>
+            <td class="w-item"><span class="stand-mark">※</span>성시교독</td>
+            <td class="w-detail">45번(시103편)</td>
+            <td class="w-who">다같이</td>
+          </tr>
+          <tr>
+            <td class="w-item"><span class="stand-mark">※</span>신앙고백</td>
+            <td class="w-detail">사도신경</td>
+            <td class="w-who">다같이</td>
+          </tr>
+          <tr>
+            <td class="w-item">찬 송</td>
+            <td class="w-detail">298장</td>
+            <td class="w-who">다같이</td>
+          </tr>
+          <tr>
+            <td class="w-item">회중 기도</td>
+            <td class="w-detail"></td>
+            <td class="w-who">김진숙전도사</td>
+          </tr>
+          <tr>
+            <td class="w-item">기다림찬송</td>
+            <td class="w-detail">413장</td>
+            <td class="w-who">다같이</td>
+          </tr>
+          <tr>
+            <td class="w-item">하나님말씀</td>
+            <td class="w-detail">습3:14-17</td>
+            <td class="w-who">인도자</td>
+          </tr>
+          <tr>
+            <td class="w-item">찬 양</td>
+            <td class="w-detail"></td>
+            <td class="w-who">성가대</td>
+          </tr>
+          <tr>
+            <td class="w-item">말씀의증언</td>
+            <td class="w-detail">한숨을 노래로 바꾸시는 주님</td>
+            <td class="w-who">한상봉목사</td>
+          </tr>
+          <tr>
+            <td class="w-item">봉헌 찬송</td>
+            <td class="w-detail">428장</td>
+            <td class="w-who">다같이</td>
+          </tr>
+          <tr>
+            <td class="w-item">봉 헌</td>
+            <td class="w-detail">들어오실 때 헌금함에</td>
+            <td class="w-who">봉헌 위원</td>
+          </tr>
+          <tr>
+            <td class="w-item">봉헌 기도</td>
+            <td class="w-detail"></td>
+            <td class="w-who">인도자</td>
+          </tr>
+          <tr>
+            <td class="w-item">교회 소식</td>
+            <td class="w-detail"></td>
+            <td class="w-who">인도자</td>
+          </tr>
+          <tr>
+            <td class="w-item"><span class="stand-mark">※</span>파송 찬송</td>
+            <td class="w-detail">436장</td>
+            <td class="w-who">다같이</td>
+          </tr>
+          <tr>
+            <td class="w-item">축 도</td>
+            <td class="w-detail"></td>
+            <td class="w-who">한상봉목사</td>
+          </tr>
+        </table>
+        <div style="margin-top:12px; font-size:15px; color:#dc2626; font-weight:700;">
+          ※표는 일어서서 (일어서는 것은 겸손을 뜻합니다)
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="section-badge">주일오후 및 주중 예배 안내</span>
+        <table class="worship-table">
+          <tr>
+            <td class="w-item">주일오후예배</td>
+            <td class="w-detail">오후 1시</td>
+            <td class="w-who">인도 : 김진숙전도사</td>
+          </tr>
+          <tr>
+            <td class="w-item">수요 기도회</td>
+            <td class="w-detail">오전 11시</td>
+            <td class="w-who">인도 : 한상봉 목사</td>
+          </tr>
+          <tr>
+            <td class="w-item">금요 기도회</td>
+            <td class="w-detail">오전 11시</td>
+            <td class="w-who">인도 : 한상봉 목사</td>
+          </tr>
+          <tr>
+            <td class="w-item">매일 새벽기도회</td>
+            <td class="w-detail">오전 5시</td>
+            <td class="w-who">인도 : 한상봉 목사</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- 3면 설교요약 -->
+    <div id="jubo_3" class="sub-section">
+      <!-- 유튜브 설교 쇼츠 카드 -->
+      <div class="shorts-card">
+        <div class="shorts-title">🎬 주일 설교 쇼츠 영상 보기</div>
+        <div class="shorts-iframe-wrap">
+          <iframe src="https://www.youtube.com/embed/8rDytdrSv2I" title="주일 설교 쇼츠" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="section-badge">3면 말씀 요약</span>
+        <h2 class="sermon-title">한숨을 노래로 바꾸시는 주님</h2>
+        <div class="sermon-scripture">(스바냐3:14-17)</div>
+
+        <p class="sermon-text">
+          반짝이는 12월의 거리와 달리, 우리의 속마음은 세상의 조건이 채워질 때까지 웃음을 뒤로 미루는 '기쁨을 미루는 병'에 지쳐 있습니다. 그러나 바벨론 침략이라는 잿더미 같은 절망 한복판에서, 하나님은 대강절 세 번째 '기쁨'의 촛불을 켜시며 하늘의 역전을 선포하십니다.
+        </p>
+
+        <div class="sermon-point">1. 아픔을 숨기지 말고 주님 앞에 솔직하게 내려놓으십시오 (습 3:14~15)</div>
+        <p class="sermon-text">
+          안으로는 죄책감이라는 '형벌'이 짓누르고, 밖으로는 감당 못 할 현실이라는 '원수'가 에워쌀 때 우리의 두 손은 힘없이 축 늘어집니다. 신앙은 괜찮은 척 혼자 삭이며 버티는 것이 아닙니다. 성전 문설주에서 통곡한 한나처럼 침묵을 깨고, 무너진 마음을 주님 앞에 정직하게 꺼내놓는 자리에서 구원의 역사는 시작됩니다.
+        </p>
+
+        <div class="sermon-point">2. 문제 너머가 아니라, 문제 한가운데 계신 구원자를 바라보십시오 (습 3:15, 17 상)</div>
+        <p class="sermon-text">
+          상황이 바뀌어서 기쁜 것이 아닙니다. 천하무적 승리의 용사이신 여호와께서 우리의 가장 깊은 심장과 눈물의 한가운데 직접 들어와 계시기 때문입니다. 십자가에서 죄의 형벌을 지시고 부활로 사망 권세를 깨뜨리신 예수 그리스도를 바라보십시오. 대서양의 거친 파도 속에서도 "내 영혼 평안해"를 노래한 스패포드처럼, 주님이 함께하시면 고난은 결코 인생의 마침표가 될 수 없습니다.
+        </p>
+
+        <div class="sermon-point">3. 우리를 위해 행하신 하나님의 역사를 보며 감격의 춤을 추십시오 (습 3:16~17 하)</div>
+        <p class="sermon-text">
+          우리가 주님을 기뻐하기 전에, 전능하신 하나님께서 십자가 보혈로 씻음 받은 우리를 보시며 기쁨을 이기지 못해 덩실덩실 춤추며 환호하십니다. 주님의 이 뜨거운 기쁨이 폭포수처럼 부어질 때, 두려움의 사슬은 끊어지고 축 처졌던 기도의 손은 다시 들리며 한숨의 입술은 구원의 찬송으로 바뀝니다.
+        </p>
+
+        <div class="sermon-apply-box">
+          <div style="font-size:17.5px; font-weight:800; color:#14532d; margin-bottom:8px;">
+            한 주간 삶의 세 자리에서 누리는 하늘의 기쁨
+          </div>
+          <p class="sermon-text">
+            세상의 기쁨은 찬 바람에 시드는 온실의 화초 같지만, 예수님이 주시는 기쁨은 눈보라를 뚫고 피어나는 야생화입니다.
+          </p>
+          <p class="sermon-text">
+            <strong>기도의 자리:</strong> 한숨이 밀려올 때마다 가슴에 손을 얹고 "전능하신 왕 여호와가 지금 내 한가운데 계신다!" 믿음으로 선포하십시오.
+          </p>
+          <p class="sermon-text">
+            <strong>가정의 자리:</strong> 사랑하는 가족의 눈을 맞추며 "주님이 당신을 보시며 기뻐하십니다. 나도 당신 때문에 행복합니다" 고백하십시오.
+          </p>
+          <p class="sermon-text" style="margin-bottom:0;">
+            <strong>일터의 자리:</strong> 분주한 현장 속에서 불평 대신 감사를 읊조리며, 지친 동료의 짐을 기꺼이 함께 들어주는 기쁨의 통로가 되십시오.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4면 교회소식 -->
+    <div id="jubo_4" class="sub-section">
+      <div class="card">
+        <span class="section-badge">4면 교회소식</span>
+
+        <div class="news-item">
+          <strong>1. 성도 여러분, 오늘은 대강절 셋째주일입니다.</strong><br>
+          첫째 주 소망, 둘째 주 평화에 이어 오늘 세 번째 '기쁨'의 촛불을 밝혔습니다. 우리의 기쁨은 환경이 바뀌어서가 아니라, 고통 한가운데 계신 주님으로부터 시작됩니다. 한 주간도 어둠과 한숨을 노래로 바꾸시는 예수 그리스도의 기쁨을 품고 승리하시는 성도님들 되시길 바랍니다.
+        </div>
+
+        <div class="news-item">
+          <strong>2. 하루에 3번씩 교회를 위해 기도합시다.</strong><br>
+          ① 정옥순 권사님의 빠른 치유와 회복을 위해 (집중기도)<br>
+          ② 매주마다 새로운 영혼들을 붙여 주옵소서! (50명의 영혼구원)<br>
+          ③ 주의종과 모든 중직자들에게 교회와 세계복음화에 쓰임받도록 5력으로 충만케 하옵시고 가정과 산업현장에 증거를 주옵시고 세계복음화에 생명 걸 일꾼으로 세워지게 하옵소서!<br>
+          ④ 온 성도들이 구원의 축복을 깨달아 주일성수와 십일조와 헌금의 의미를 알게 하시사, 주일성수와 예배의 축복이 회복되게 하시고, 세계복음화를 위해 드린 예물위에 세계적인 복을 주옵소서!<br>
+          ⑤ 후대들이 복음의 리더로 쓰임받게 하소서!
+        </div>
+
+        <div class="news-item">
+          <strong>3. 예배봉사위원</strong>
+          <table class="worship-table" style="margin-top:8px;">
+            <tr>
+              <td class="w-item">주일2부 기도</td>
+              <td class="w-detail">금주 : 김진숙전도사</td>
+              <td class="w-who">내주 : 이종대장로</td>
+            </tr>
+            <tr>
+              <td class="w-item">헌금 위원</td>
+              <td class="w-detail">이현정권사</td>
+              <td class="w-who">안내 위원 : 최은희권사</td>
+            </tr>
+            <tr>
+              <td class="w-item">수요 기도</td>
+              <td class="w-detail">이현정권사</td>
+              <td class="w-who">금요기도 : 윤점례권사</td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="news-item">
+          <strong>4. 온라인 헌금계좌 : 093-01-086130(농협, 새에덴교회)</strong>
+        </div>
+      </div>
+
+      <!-- 성도 전도 활용 안내 (행복·건강 레터 웹전도지) -->
+      <div class="evangelism-box">
+        <div class="evangelism-title">💌 성도 전도 활용 안내 : 이웃에게 보내는 행복·건강 레터</div>
+        <p style="font-size:16px; color:#1e3a8a; line-height:1.7;">
+          가족, 친구, 이웃에게 따뜻한 건강 상식과 마음의 쉼터가 담긴 모바일 웹전도지(<strong>letter.html</strong>)를 카카오톡이나 문자로 간편하게 전해 보세요!
+        </p>
+        <div style="margin-top:8px; font-size:15px;">
+          🔗 웹전도지 주소: <a href="https://saeedench.netlify.app/letter.html" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8; font-weight:700; word-break:break-all;">https://saeedench.netlify.app/letter.html</a>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="action-btn btn-blue" onclick="shareLetter()">📤 원터치 공유하기</button>
+          <a href="letter.html" target="_blank" rel="noopener noreferrer" class="action-btn btn-navy">🌐 새 창 열기</a>
+          <button type="button" class="action-btn btn-gray" onclick="copyLetterUrl()">📋 주소 복사</button>
+        </div>
+      </div>
+
+      <!-- 온라인 헌금 계좌 복사 박스 -->
+      <div class="account-box">
+        <div style="font-size:16px; font-weight:700; color:#854d0e;">🙏 온라인 헌금 안내 (예금주: 새에덴교회)</div>
+        <div class="account-num">농협 093-01-086130</div>
+        <button type="button" class="action-btn btn-green" style="width:100%; max-width:260px;" onclick="copyAccount()">📋 계좌번호 복사하기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. 주간 아침묵상 섹션 ==================== -->
+  <section id="tab_qt" class="main-section">
+    <div class="day-nav">
+      <button type="button" class="day-tab-btn active" onclick="switchDayTab(this, 'qt_sun')">일<span>12/13</span></button>
+      <button type="button" class="day-tab-btn" onclick="switchDayTab(this, 'qt_mon')">월<span>12/14</span></button>
+      <button type="button" class="day-tab-btn" onclick="switchDayTab(this, 'qt_tue')">화<span>12/15</span></button>
+      <button type="button" class="day-tab-btn" onclick="switchDayTab(this, 'qt_wed')">수<span>12/16</span></button>
+      <button type="button" class="day-tab-btn" onclick="switchDayTab(this, 'qt_thu')">목<span>12/17</span></button>
+      <button type="button" class="day-tab-btn" onclick="switchDayTab(this, 'qt_fri')">금<span>12/18</span></button>
+      <button type="button" class="day-tab-btn" onclick="switchDayTab(this, 'qt_sat')">토<span>12/19</span></button>
+    </div>
+
+    <!-- 2026년 12월 13일 일요일 -->
+    <div id="qt_sun" class="day-section active">
+      <div class="card">
+        <div class="qt-header">
+          <div class="qt-date">2026년 12월 13일 일요일</div>
+          <h2 class="qt-title">소금은 정량 없이 하라</h2>
+          <div class="qt-verse-box">
+            [에스라 7:22]<br>
+            “은은 백 달란트까지, 밀은 백 고르까지, 포도주는 백 밧까지, 기름도 백 밧까지 하고 소금은 정량 없이 하라”
+          </div>
+        </div>
+
+        <div class="qt-body">
+          <span class="sub-head">[1. 한계 없는 은혜와 보존의 상징, 소금]</span>
+          <p>
+            하나님께 올려드리는 모든 번제물에는 예외 없이 소금이 쓰였습니다. 소금이 지닌 부패 방지와 정화의 성질 때문에, 이는 성도의 영혼을 향한 하나님의 은혜를 상징하는 귀한 표징이 됩니다.
+          </p>
+          <p>
+            본문 말씀을 살펴보면, 아닥사스다 왕이 제사장 에스라에게 물품을 지원할 때 다른 예물에는 한도를 정했으면서도 소금만큼은 분량을 제한하지 않고 주도록 명했습니다. 이 장면을 깊이 묵상할 때 우리는 위대한 진리를 깨닫습니다. 만왕의 왕 되신 하나님께서 왕 같은 제사장인 성도들에게 은혜를 베푸실 때, 하나님 편에서는 결코 그 공급을 멈추거나 제한하지 않으신다는 확신입니다. 은혜가 막히는 까닭은 언제나 우리 자신의 그릇이 좁기 때문이지, 여호와 하나님 안에는 어떠한 한계도 없습니다. 광야에서 만나를 많이 거두기로 마음먹은 사람이 각자 필요한 만큼 넉넉히 거두었던 것처럼, 사모하는 심령은 얼마든지 풍성한 은혜를 누릴 수 있습니다.
+          </p>
+
+          <span class="sub-head">[2. 정수가 있는 삶과 정수가 없는 은혜의 소금]</span>
+          <p>
+            예루살렘 백성들은 양식을 저울에 달아 나누어 먹거나 물을 되로 재어 마셔야 하는 극심한 기근을 겪지 않았습니다. 하나님의 은혜로운 섭리 가운데서도 정해진 분량대로 엄격히 조절되는 것들이 있습니다. 예컨대 시련과 고통의 잔은 우리 영혼이 감당할 수 있는 선을 단 한 방울도 넘지 않도록 주님께서 세밀하게 헤아려 허락하십니다. 반면 은혜라는 소금에는 정해진 한도가 전혀 없습니다.
+          </p>
+          <p>
+            주님께서도 “구하라 그러면 너희에게 주실 것이요”(마 7:7)라고 약속하셨습니다. 세상의 부모들도 달콤한 과일이나 사탕 병은 아이들이 과식할까 염려하여 찬장 속에 넣고 잠가 두지만, 소금통은 굳이 잠글 필요가 없습니다. 소금을 지나치게 퍼먹는 아이는 없기 때문입니다. 인생에서 재물이나 세상의 명예는 과도하게 쌓이면 오히려 독이 될 수 있으나, 하나님의 은혜는 아무리 넘치도록 받아도 지나침이 없습니다. 구약의 여수룬은 배가 부르고 기름지자 교만해져 하나님을 발로 찼지만, 은혜는 충만해질수록 영혼이 더욱 겸손하고 건강해지기에 은혜의 과잉이란 존재하지 않습니다.
+          </p>
+
+          <span class="sub-head">[3. 은혜의 소금을 구해 삶과 마음을 지켜라]</span>
+          <p>
+            세상 재물이 불어나면 근심과 염려도 함께 늘어나지만, 하늘의 은혜가 깊어지면 참된 기쁨이 샘솟습니다. 인간적인 지식이 많아지면 탄식과 슬픔이 더해지지만, 성령으로 충만해지면 세상이 줄 수 없는 기쁨으로 가득 차게 됩니다. 그러므로 사랑하는 성도 여러분, 바로 지금 담대히 은혜의 보좌 앞으로 나아가 하늘의 소금을 풍성히 부어 달라고 간구하십시오.
+          </p>
+          <p>
+            그 은혜의 소금이 여러분이 통과하는 고난과 역경의 쓴맛을 변화시켜 낼 것입니다. 삶의 시련 속에 은혜의 소금이 배어들지 않으면 그 고통은 견디기 힘든 무미건조한 짐이 될 뿐입니다. 또한 은혜의 소금은 세속의 유혹 속에서 우리의 심령이 썩지 않도록 단단히 보존해 주며, 마치 소금이 해로운 미물들을 물리치듯 우리 내면의 죄악된 습성들을 소멸시켜 줄 것입니다. 우리에게는 이 은혜의 소금이 날마다 절대적으로 필요합니다. 주저하지 말고 풍성히 구하여 넉넉히 받아 누리십시오.
+          </p>
+        </div>
+
+        <div class="apply-prayer-box">
+          <strong>🙏 오늘의 적용 기도</strong><br>
+          한량없는 은혜로 우리 영혼을 지키시는 하나님 아버지, 세상의 재물과 명예는 제한이 있고 염려를 낳지만 주님의 은혜는 정량 없이 부어주셔도 우리의 영혼을 살리고 기쁨을 채우심을 믿습니다. 오늘도 은혜의 보좌 앞에 나아가 하늘의 소금을 사모하며 간구하오니, 고난의 순간마다 은혜로 맛을 내게 하시고 죄의 부패로부터 마음을 지켜 주옵소서. 예수님의 이름으로 기도드립니다. 아멘.
+        </div>
+
+        <div class="bible-read-box">
+          <div class="bible-read-title">📖 오늘 성경 읽기 / 히브리서 11-13장</div>
+          <a href="https://www.youtube.com/results?search_query=%EB%93%9C%EB%9D%BC%EB%A7%88%EB%B0%94%EC%9D%B4%EB%B8%94+%ED%9E%88%EB%B8%8C%EB%A6%AC%EC%84%9C+%EB%82%AD%EB%8F%85" target="_blank" rel="noopener noreferrer" class="yt-bible-btn">
+            🎧 드라마바이블 히브리서 낭독 듣기
+          </a>
+        </div>
+
+        <div class="quiz-box">
+          <div style="font-weight:800; color:#1e3a8a; margin-bottom:8px;">✏️ 오늘의 말씀 퀴즈</div>
+          <div class="quiz-q">25. 무엇이 없이는 하나님을 기쁘시게 못한다고 하였는가? (히11:6)</div>
+          <div class="quiz-q" style="margin-bottom:0;">26. “그러므로 우리는 예수로 말미암아 항상 ( &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; )를 하나님께 드리자 이는 그 이름을 증언하는 입술의 열매니라” (히13:15)</div>
+        </div>
+
+        <button type="button" class="accordion-btn" onclick="toggleAccordion(this)">💡 정답 및 오늘 성경 읽기 영적 해설 보기</button>
+        <div class="accordion-panel">
+          <p><strong>[퀴즈 정답]</strong><br>
+          25번: <strong>믿음</strong> (히 11:6)<br>
+          26번: <strong>찬송의 제사</strong> (히 13:15)</p>
+          <hr style="margin:10px 0; border:0; border-top:1px solid #bfdbfe;">
+          <p><strong>[히브리서 11-13장 영적 핵심 해설]</strong><br>
+          히브리서 11장부터 13장은 <strong>'보이지 않는 영원한 본향을 바라보며 인내로 완주하는 믿음의 경주'</strong>라는 하나의 주제로 관통합니다. 11장은 믿음이란 바라는 것들의 실상이자 보이지 않는 것들의 증거임을 선포하며 구약 믿음의 증인들을 비추고, 12장은 이 구름 같은 증인들 앞에서 무거운 죄의 짐을 벗고 믿음의 주요 온전하게 하시는 예수님만 바라보며 인내로 경주할 것을 권면합니다. 이어 13장은 그 믿음이 형제 사랑과 거룩한 삶, 그리고 영문 밖에서 고난받으신 예수님을 따라 입술로 드리는 <strong>찬송의 제사</strong>와 선행으로 열매 맺어야 함을 보여줍니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2026년 12월 14일 월요일 -->
+    <div id="qt_mon" class="day-section">
+      <div class="card">
+        <div class="qt-header">
+          <div class="qt-date">2026년 12월 14일 월요일</div>
+          <h2 class="qt-title">그들은 힘을 얻고 더 얻어</h2>
+          <div class="qt-verse-box">
+            [시편 84:7]<br>
+            “그들은 힘을 얻고 더 얻어 나아가 시온에서 하나님 앞에 각기 나타나리이다”
+          </div>
+        </div>
+
+        <div class="qt-body">
+          <span class="sub-head">[1. 순례길에서 더해지는 성숙한 힘]</span>
+          <p>
+            “그들은 힘을 얻고 더 얻어.” 이 구절은 다양한 표현으로 옮길 수 있으나, 어떤 번역이든 그 핵심에는 영적인 전진과 성숙이라는 의미가 담겨 있습니다. 오늘 우리가 함께 읽는 본문 말씀만으로도 묵상하기에 부족함이 없습니다. 이는 순례자들이 걸음을 옮길수록 점점 더 견고하고 강건해진다는 뜻입니다.
+          </p>
+          <p>
+            일반적인 도보 여행을 떠올려 보면, 출발할 때는 기운이 넘치다가도 시간이 흐를수록 지쳐서 힘이 빠지기 마련입니다. 처음 발걸음을 뗄 때는 들뜬 마음으로 질서 정연하게 나아가지만, 길이 험난해지고 따가운 햇볕이 내리쬐면 길가에 주저앉아 한숨을 돌린 뒤에야 겨우 지친 몸을 이끌고 걸어갑니다. 그러나 하늘의 새 은혜를 공급받으며 믿음의 순례길을 걷는 성도는 다릅니다. 오랜 세월 수많은 영적 싸움과 수고를 겪은 뒤에도 처음 믿음을 가졌을 때처럼 영적인 활력이 살아 있습니다. 물론 초신자 시절처럼 겉으로 들뜨거나 화려한 열정을 드러내지 않을 수는 있습니다. 하지만 진정한 영적 실력을 이루는 모든 내면의 영역에서는 과거보다 훨씬 단단해졌으며, 걸음걸이가 예전보다 차분해졌을지언정 결코 흔들리지 않는 확실한 보폭으로 시온을 향해 전진합니다.
+          </p>
+          <p>
+            역사 속에는 백발이 성성한 노년이 되어서도 젊은 날과 다름없이 진리를 굳게 붙들고 복음을 힘있게 전한 신앙의 거장들이 있었습니다. 그러나 안타깝게도 현실에서는 반대의 모습이 더 자주 보입니다. 세월이 흐르면서 첫사랑이 식어지고 마음이 냉랭해지며 불순종에 빠지는 이들이 적지 않습니다. 이는 하나님께서 은혜를 거두셨기 때문이 아니라 전적으로 그들 자신의 태만함 때문입니다. 주님의 신실한 약속은 오늘날에도 변함없이 살아 역사하기 때문입니다. “소년이라도 피곤하며 곤비하며 장정이라도 넘어지며 자빠지되 오직 여호와를 앙망하는 자는 새 힘을 얻으리니 독수리의 날개 치며 올라감 같을 것이요 달음박질하여도 곤비치 아니하겠고 걸어가도 피곤치 아니하리로다”(사 40:30-31).
+          </p>
+
+          <span class="sub-head">[2. 불행 속에서도 함께 주어지는 은혜와 힘]</span>
+          <p>
+            믿음이 연약하여 조급해하는 사람들은 가만히 앉아 다가올 미래를 염려하며 스스로 마음을 괴롭힙니다. 그들은 현실을 바라보며 “아, 슬프다! 우리에게는 어찌하여 고난에 고난만 겹치는가”라고 탄식합니다.
+          </p>
+          <p>
+            믿음이 적은 자여, 인생에 고난이 찾아온다는 사실은 맞습니다. 하지만 시련 속에서 하나님이 힘을 얻고 더 얻게 하신다는 약속 역시 틀림없는 사실입니다. 그 고난의 한복판에 감당할 만한 충분한 은혜가 함께 담겨 있지 않은 채, 오직 파괴적인 불행만으로 이루어진 시련이란 성도에게 결코 허락되지 않습니다. 하나님께서는 성숙한 성도의 어깨에 무거운 사명과 짐을 맡기실 때, 반드시 그 무게를 넉넉히 감당할 수 있는 성숙한 어른의 영적 근력도 함께 부어 주십니다.
+          </p>
+        </div>
+
+        <div class="apply-prayer-box">
+          <strong>🙏 오늘의 적용 기도</strong><br>
+          순례자의 걸음마다 새 힘을 더해 주시는 하나님 아버지, 삶의 무게와 험난한 길 앞에서 쉽게 지치고 앞날을 염려하던 연약한 믿음을 용서하여 주옵소서. 고난의 짐을 허락하실 때 그 짐을 감당할 하늘의 능력과 성숙한 은혜도 함께 주심을 믿고 여호와만 앙망하게 하옵소서. 날마다 힘을 얻고 더 얻어 마침내 시온에서 주님 앞에 기쁨으로 서게 하옵소서. 예수님의 이름으로 기도드립니다. 아멘.
+        </div>
+
+        <div class="bible-read-box">
+          <div class="bible-read-title">📖 오늘 성경 읽기 / 야고보서 1-5장</div>
+          <a href="https://www.youtube.com/results?search_query=%EB%93%9C%EB%9D%BC%EB%A7%88%EB%B0%94%EC%9D%B4%EB%B8%94+%EC%95%BC%EA%B3%A0%EB%B3%B4%EC%84%9C+%EB%82%AD%EB%8F%85" target="_blank" rel="noopener noreferrer" class="yt-bible-btn">
+            🎧 드라마바이블 야고보서 낭독 듣기
+          </a>
+        </div>
+
+        <div class="quiz-box">
+          <div style="font-weight:800; color:#1e3a8a; margin-bottom:8px;">✏️ 오늘의 말씀 퀴즈</div>
+          <div class="quiz-q">27. 시험을 참고 견디어 낸 자는 주께로부터 무엇을 얻을 것이라고 하셨는가? (약1:12)</div>
+          <div class="quiz-q" style="margin-bottom:0;">28. 형제들에게 심판을 면하려면 서로 무엇을 하지 말아야 한다고 하였는가? (약5:9)</div>
+        </div>
+
+        <button type="button" class="accordion-btn" onclick="toggleAccordion(this)">💡 정답 및 오늘 성경 읽기 영적 해설 보기</button>
+        <div class="accordion-panel">
+          <p><strong>[퀴즈 정답]</strong><br>
+          27번: <strong>생명의 면류관</strong> (약 1:12)<br>
+          28번: <strong>원망하지 말라</strong> (약 5:9)</p>
+          <hr style="margin:10px 0; border:0; border-top:1px solid #bfdbfe;">
+          <p><strong>[야고보서 1-5장 영적 핵심 해설]</strong><br>
+          야고보서 전체(1-5장)는 <strong>'시련을 인내하며 행함과 순종으로 증명되는 살아 있는 믿음'</strong>이라는 주제로 하나로 연결됩니다. 1장에서 여러 가지 시험을 온전히 기쁘게 여기며 인내할 때 <strong>생명의 면류관</strong>을 약속받고, 2장에서는 차별 없는 사랑과 행함이 따르는 살아 있는 믿음을 강조합니다. 3장과 4장은 혀의 절제와 하늘로부터 오는 지혜, 하나님께 복종하는 겸손을 다루며, 5장은 재물의 유혹을 경계하고 주님의 재림을 기다리며 서로 <strong>원망하지 않고</strong> 인내와 기도로 공동체를 세울 것을 당부합니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2026년 12월 15일 화요일 -->
+    <div id="qt_tue" class="day-section">
+      <div class="card">
+        <div class="qt-header">
+          <div class="qt-date">2026년 12월 15일 화요일</div>
+          <h2 class="qt-title">룻은 그를 붙좇았더라</h2>
+          <div class="qt-verse-box">
+            [룻기 1:14]<br>
+            “그들이 소리를 높여 다시 울더니 오르바는 그의 시어머니에게 입 맞추되 룻은 그를 붙좇았더라”
+          </div>
+        </div>
+
+        <div class="qt-body">
+          <span class="sub-head">[1. 시험 앞에서 갈라진 오르바와 룻의 선택]</span>
+          <p>
+            오르바와 룻 두 며느리 모두 시어머니 나오미를 진심으로 아끼고 사랑했습니다. 그래서 나오미가 고향 유다 땅으로 발길을 돌릴 때 두 사람 다 시어머니와 동행하며 길을 나섰습니다. 그러나 이내 결정적인 믿음의 시험대가 찾아왔습니다. 나오미는 두 며느리의 장래를 염려하여 그들 앞에 놓인 막막하고 고단한 현실을 숨김없이 일러주었습니다. 이어서 보다 안락하고 평탄한 삶을 누릴 수 있도록 모압의 고향과 친구들에게 돌아가고 싶다면 돌아가도 좋다고 권면했습니다.
+          </p>
+          <p>
+            처음에는 두 사람 모두 끝까지 여호와의 백성과 생사고락을 함께하겠다고 눈물로 다짐했습니다. 하지만 오르바는 현실적인 이해득실을 다시 따져본 뒤, 아쉬움과 슬픔을 담아 나오미에게 작별의 입맞춤을 남기고는 시어머니와 시어머니의 백성, 나아가 시어머니의 하나님까지 뒤로한 채 우상을 섬기는 옛 친구들의 세계로 되돌아갔습니다. 이와 달리 룻은 어떠한 계산도 없이 온 마음과 생명을 다해 시어머니의 하나님 여호와께 자신의 전 존재를 의탁하며 끝까지 붙좇았습니다.
+          </p>
+
+          <span class="sub-head">[2. 말과 입맞춤이 아닌 결단과 헌신]</span>
+          <p>
+            인생의 모든 일이 형통하고 순조롭게 풀릴 때 하나님을 사랑한다고 고백하기는 그리 어렵지 않습니다. 그러나 사방이 막히고 모든 상황이 낙심스러울 때도 변함없이 여호와의 길을 굳게 붙잡는 것은 결코 만만한 일이 아닙니다. 입술로만 신앙을 고백하고 종교적인 애정을 표현하는 입맞춤은 누구나 손쉽게 할 수 있습니다. 하지만 실제로 여호와께 온전히 매달리는 삶, 곧 진리와 거룩함을 사수하겠다는 단호한 영적 결단으로 증명되는 헌신은 큰 대가를 요구합니다.
+          </p>
+          <p>
+            지금 여러분의 영적 상태는 어떠합니까? 여러분의 마음은 오직 예수 그리스도께 단단히 고정되어 있습니까? 마치 제물을 제단 뿔에 밧줄로 단단히 묶어 두듯 주님께 자신을 내어드렸습니까? 주님을 따르는 제자의 길에 치러야 할 대가를 진지하게 계산해 보셨습니까? 주님을 얻기 위해 세상의 모든 기득권과 자랑을 기꺼이 내려놓을 각오가 되어 있습니까? 분명한 사실은, 우리가 주님을 위해 포기한 것들보다 장차 주님 안에서 누리게 될 영원한 유익이 그 값을 몇 배나 보상하고도 남는다는 것입니다. 세상의 어떤 보화도 우리에게 계시될 하늘의 영광과는 감히 견줄 수 없기 때문입니다.
+          </p>
+
+          <span class="sub-head">[3. 경건의 모양을 넘어 주께 온전히 매달리는 삶]</span>
+          <p>
+            그날 이후 성경의 역사 속에서 오르바의 이름은 다시는 등장하지 않습니다. 그녀는 세상이 주는 달콤한 안락함과 우상 숭배의 쾌락 속에 묻혀 살다가 영원한 망각과 어둠 속으로 사라지고 말았습니다. 반면 이방 여인이었던 룻은 하나님의 놀라운 은혜로 만왕의 왕이신 우리 주 예수 그리스도의 영광스러운 족보에 그 이름이 새겨져 인류 구원사와 천국에 영원히 빛나는 인물이 되었습니다.
+          </p>
+          <p>
+            진정으로 복 있는 성도는 그리스도를 위하여 자기중심적인 모든 것을 부인하고 십자가를 택한 사람들입니다. 반대로 시험과 유혹이 닥칠 때 신앙의 양심을 저버리고 세상으로 발길을 돌린 이들은 기억에서 지워질 뿐 아니라 비참한 영적 결말을 맞이하게 됩니다. 그러므로 오늘 이 아침, 우리 역시 껍데기뿐인 경건의 모양에 스스로 만족하며 안주하고 있지는 않은지 깊이 돌아보아야 합니다. 속마음의 결단이 없는 경건의 모양은 오르바의 작별 입맞춤과 다를 바가 없습니다. 성령께서 우리 심령 깊은 곳에 강력히 역사하셔서, 세상의 미련을 끊고 온 마음을 다해 주 예수 그리스도께만 굳게 매달리는 믿음의 사람이 되게 해 달라고 간절히 기도합시다.
+          </p>
+        </div>
+
+        <div class="apply-prayer-box">
+          <strong>🙏 오늘의 적용 기도</strong><br>
+          끝까지 주님을 붙좇는 자에게 구원의 은혜를 베푸시는 하나님 아버지, 평안할 때만 주님을 사랑한다고 고백하고 시련 앞에서는 세상으로 돌아서려 했던 오르바와 같은 연약함을 회개합니다. 경건의 모양과 입술의 고백에만 머물지 않게 하시고, 성령의 능력으로 세상의 모든 미련을 내려놓고 오직 예수 그리스도께만 생명을 걸고 붙좇는 거룩한 결단의 성도가 되게 하옵소서. 예수님의 이름으로 기도드립니다. 아멘.
+        </div>
+
+        <div class="bible-read-box">
+          <div class="bible-read-title">📖 오늘 성경 읽기 / 베드로전서 1-5장</div>
+          <a href="https://www.youtube.com/results?search_query=%EB%93%9C%EB%9D%BC%EB%A7%88%EB%B0%94%EC%9D%B4%EB%B8%94+%EB%B2%A0%EB%93%9C%EB%A1%9C%EC%A0%84%EC%84%9C+%EB%82%AD%EB%8F%85" target="_blank" rel="noopener noreferrer" class="yt-bible-btn">
+            🎧 드라마바이블 베드로전서 낭독 듣기
+          </a>
+        </div>
+
+        <div class="quiz-box">
+          <div style="font-weight:800; color:#1e3a8a; margin-bottom:8px;">✏️ 오늘의 말씀 퀴즈</div>
+          <div class="quiz-q">29. “너희 ( &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; )은 불로 연단하여도 없어질 금보다 더 귀하여 ( &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; )께서 나타나실 때에 칭찬과 영광과 존귀를 얻게 할 것이니라” (벧전1:7)</div>
+          <div class="quiz-q" style="margin-bottom:0;">30. “너희 마음에 ( &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; )를 주로 삼아 거룩하게 하고 너희 속에 있는 ( &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ) 이유를 묻는 자에게는 대답할 것을 항상 준비하되 온유와 두려움으로 하고” (벧전3:15)</div>
+        </div>
+
+        <button type="button" class="accordion-btn" onclick="toggleAccordion(this)">💡 정답 및 오늘 성경 읽기 영적 해설 보기</button>
+        <div class="accordion-panel">
+          <p><strong>[퀴즈 정답]</strong><br>
+          29번: <strong>믿음의 확실함 / 예수 그리스도</strong> (벧전 1:7)<br>
+          30번: <strong>그리스도 / 소망에 관한</strong> (벧전 3:15)</p>
+          <hr style="margin:10px 0; border:0; border-top:1px solid #bfdbfe;">
+          <p><strong>[베드로전서 1-5장 영적 핵심 해설]</strong><br>
+          베드로전서 1장부터 5장은 <strong>'나그네 된 성도가 고난 속에서도 산 소망을 품고 거룩함과 순종으로 영광의 면류관을 바라보는 삶'</strong>이라는 하나의 주제로 이어집니다. 1장은 불로 연단해도 없어질 금보다 귀한 <strong>믿음의 확실함</strong>과 산 소망을 선포하고, 2장과 3장은 왕 같은 제사장으로서 세상 속에서 선을 행하며 마음에 <strong>그리스도</strong>를 주로 삼아 우리 안의 <strong>소망에 관한</strong> 이유를 담대히 증언할 것을 가르칩니다. 이어 4장과 5장은 그리스도의 고난에 동참하는 기쁨을 누리며, 겸손히 서로 섬기고 근신하여 깨어 있을 때 영광의 면류관을 얻게 됨을 확증합니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2026년 12월 16일 수요일 -->
+    <div id="qt_wed" class="day-section">
+      <div class="card">
+        <div class="qt-header">
+          <div class="qt-date">2026년 12월 16일 수요일</div>
+          <h2 class="qt-title">내게로 오라</h2>
+          <div class="qt-verse-box">
+            [마태복음 11:28]<br>
+            “수고하고 무거운 짐 진 자들아 다 내게로 오라 내가 너희를 쉬게 하리라”
+          </div>
+        </div>
+
+        <div class="qt-body">
+          <span class="sub-head">[1. 율법의 공포와 복음의 온유한 초청]</span>
+          <p>
+            기독교는 “오라”고 온유하게 부르는 반면 유대교의 율법은 이렇게 거칠게 말합니다. “가서 네 걸음에 유의하며 네가 걸어야 할 길을 잘 걸어라. 계명을 어기면 멸망할 것이요 계명을 지키면 살리라.” 이처럼 율법은 공포를 자아냅니다. 사람들은 채찍 같은 그 공포에 밀려 율법 앞으로 갑니다. 그러나 복음은 사랑의 줄로 사람을 이끕니다. 예수님은 항상 그의 양들 앞서 가시며 온유하게 “오라”고 말씀하심으로써 그들을 계속 인도해 주시는 선한 목자십니다. 율법은 사람을 쫓아버리지만 은혜는 사람을 끌어들입니다. 율법은 하나님과 사람 사이에 있는 간격을 벌어지게 하지만 복음은 끔찍하게 벌어진 그 틈 사이에 죄인이 건널 수 있는 다리를 놓아 줍니다.
+          </p>
+
+          <span class="sub-head">[2. 거듭남부터 천국에 이르기까지 이어지는 주님의 부르심]</span>
+          <p>
+            여러분이 처음으로 거듭난 순간부터 영광의 나라에 들어갈 때까지 그리스도는 여러분에게 “오라, 내게 오라”고 말씀하십니다. 마치 엄마가 어린 자녀에게 손을 내밀고 이리 “오라”고 말함으로써 자녀에게 걸으라고 청하듯이 예수님도 그렇게 하십니다. 그는 항상 여러분 앞서가시며 여러분에게 대장을 따르는 군인처럼 그를 따르라고 명하십니다. 항상 여러분 앞서 가시며 그 길을 닦아 주십니다. 여러분은 평생 동안 그를 따르라고 부르시는 주님의 고무적인 음성을 들을 것입니다. 죽음의 엄숙한 시간이 이르렀을 때, 주께서 여러분을 천국으로 인도해 들이시며 하실 달콤한 말씀도 “오라, 내 아버지께 복 받은 자여”라는 말씀일 것입니다.
+          </p>
+
+          <span class="sub-head">[3. “오소서” 라고 화답하는 신자의 갈망]</span>
+          <p>
+            이것은 여러분을 향한 그리스도의 부르짖음만은 아닙니다. 여러분이 신자라면 그리스도를 향한 여러분의 부르짖음 역시 “오소서! 오소서!”라는 것이 될 것입니다. 여러분은 그의 재림을 학수 고대하게 될 것입니다. “주 예수여 속히 오시옵소서”라고 말하게 될 것입니다. 주님과의 가깝고 친밀한 교제를 몹시 갈망하게 될 것입니다. 주님을 향해 이렇게 말씀드릴 것입니다. “주여, 오셔서 저와 함께 거하소서. 오셔서 제 마음의 보좌를 홀로 차지하소서. 아무 경쟁 상대 없이 주님 홀로 제 마음을 다스리시며 제가 전적으로 주님만 섬길 수 있도록 구별시켜 주소서.”
+          </p>
+        </div>
+
+        <div class="apply-prayer-box">
+          <strong>🙏 오늘의 적용 기도</strong><br>
+          수고하고 무거운 짐 진 우리를 온유한 사랑으로 부르시는 선한 목자 예수님, 율법의 두려움과 삶의 무거운 짐에 짓눌려 지친 영혼을 주님 앞에 내려놓습니다. 처음 부르신 날부터 천국 문에 이르기까지 앞서 가시며 “내게로 오라” 부르시는 주님의 음성에 응답하여, 우리 또한 “주 예수여 속히 오시옵소서” 고백하며 제 마음의 보좌를 온전히 주님께만 내어드리게 하옵소서. 예수님의 이름으로 기도드립니다. 아멘.
+        </div>
+
+        <div class="bible-read-box">
+          <div class="bible-read-title">📖 오늘 성경 읽기 / 베드로후서 1-3장</div>
+          <a href="https://www.youtube.com/results?search_query=%EB%93%9C%EB%9D%BC%EB%A7%88%EB%B0%94%EC%9D%B4%EB%B8%94+%EB%B2%A0%EB%93%9C%EB%A1%9C%ED%9B%84%EC%84%9C+%EB%82%AD%EB%8F%85" target="_blank" rel="noopener noreferrer" class="yt-bible-btn">
+            🎧 드라마바이블 베드로후서 낭독 듣기
+          </a>
+        </div>
+
+        <div class="quiz-box">
+          <div style="font-weight:800; color:#1e3a8a; margin-bottom:8px;">✏️ 오늘의 말씀 퀴즈</div>
+          <div class="quiz-q">31. “주께서 경건한 자는 ( &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; )에서 건지실 줄 아시고 불의한 자는 ( &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ) 아래에 두어 심판 날까지 지키시며” (벧후2:9)</div>
+          <div class="quiz-q" style="margin-bottom:0;">32. 주의 약속은 더딘 것같이 생각되는데 이는 무슨 이유인가? (벧후3:9)</div>
+        </div>
+
+        <button type="button" class="accordion-btn" onclick="toggleAccordion(this)">💡 정답 및 오늘 성경 읽기 영적 해설 보기</button>
+        <div class="accordion-panel">
+          <p><strong>[퀴즈 정답]</strong><br>
+          31번: <strong>시험 / 형벌</strong> (벧후 2:9)<br>
+          32번: <strong>오직 주께서는 너희를 대하여 오래 참으사 아무도 멸망하지 아니하고 다 회개하기에 이르기를 원하시기 때문</strong> (벧후 3:9)</p>
+          <hr style="margin:10px 0; border:0; border-top:1px solid #bfdbfe;">
+          <p><strong>[베드로후서 1-3장 영적 핵심 해설]</strong><br>
+          베드로후서 1장부터 3장은 <strong>'진리의 말씀 위에 굳게 서서 거짓 가르침을 분별하고 주님의 재림과 새 하늘과 새 땅을 거룩함으로 소망하는 삶'</strong>이라는 하나의 주제로 이어집니다. 1장은 신성한 성품에 참여하여 부르심과 택하심을 굳게 할 것을 권면하고, 2장은 거짓 선지자들의 미혹 속에서도 주께서 경건한 자를 <strong>시험</strong>에서 건지시고 불의한 자를 <strong>형벌</strong> 아래 두시는 공의를 선포합니다. 이어 3장은 주의 약속이 더딘 것이 아니라 아무도 멸망하지 않고 다 <strong>회개하기에 이르기를 원하시는</strong> 오래 참으심임을 밝히며, 거룩한 행실과 경건함으로 하나님의 날이 임하기를 사모하게 합니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2026년 12월 17일 목요일 -->
+    <div id="qt_thu" class="day-section">
+      <div class="card">
+        <div class="qt-header">
+          <div class="qt-date">2026년 12월 17일 목요일</div>
+          <h2 class="qt-title">네 인애와 사랑을 기억하노니</h2>
+          <div class="qt-verse-box">
+            [예레미야 2:2]<br>
+            “가서 예루살렘의 귀에 외칠지니라 여호와께서 이와 같이 말씀하시기를 내가 너를 위하여 네 청년 때의 인애와 네 신혼 때의 사랑을 기억하노니 곧 씨 뿌리지 못하는 땅, 그 광야에서 나를 따랐음이니라”
+          </div>
+        </div>
+
+        <div class="qt-body">
+          <span class="sub-head">[1. 택하신 백성을 바라보며 기뻐하시는 그리스도]</span>
+          <p>
+            그리스도에게는 그의 교회를 생각하고 그 교회의 아름다운 모습을 바라보는 것이 몹시 즐거운 일이라는 사실에 유념합시다. 새가 그 둥지로 자주 돌아오고 여행자가 서둘러 자기 집으로 돌아오듯, 사람의 마음도 자신이 택한 대상을 계속 추구하는 법입니다. 사랑하는 사람의 얼굴은 아무리 쳐다봐도 질리지 않습니다. 우리는 자신이 소중히 여기는 것들을 항상 보고 싶어합니다. 이것은 우리 주 예수님도 마찬가지입니다.
+          </p>
+
+          <span class="sub-head">[2. 영원 전부터 성육신 이전까지 함께하신 주님]</span>
+          <p>
+            영원 전부터 “그는 인생들을 기뻐하셨습니다.” 그의 생각은 언제나 이 세상에서 자신의 택자들을 택하게 될 그때로 돌아갔습니다. 그는 그의 예지 속에서 그들을 보셨습니다. 그는 “내 형질이 이루기 전에 주의 눈이 보셨으며 나를 위하여 정한 날이 하나도 되기 전에 주의 책에 다 기록이 되었나이다”(시 139:16)라고 말합니다. 이 세상의 기초가 세워졌을 때도 주님은 거기 계셨으며 이스라엘 백성의 수에 따라 열방의 경계를 정해 주셨습니다. 주님은 성육신하시기 전에도 인간의 모습으로 여러 번 이 낮은 땅에 내려오셨습니다. 마므레 상수리 수풀 근처에서(창 18장), 얍복 강가에서(창 32:24-30), 여리고 성 밑에서(수 5:13), 그리고 바벨론의 풀무불 가운데서(단 3:19, 25) 그의 백성을 찾아오셨습니다.
+          </p>
+
+          <span class="sub-head">[3. 흉배에 새겨진 이름과 주님을 기억하기 위한 기도]</span>
+          <p>
+            주님의 영은 그의 백성들을 기뻐하시기 때문에 그들을 떠나서는 절대 쉬지 못하십니다. 마음이 늘 그들에게 가 있습니다. 속으로 그들을 생각하지 않으시는 적이 한번도 없습니다. 그들의 이름을 그의 손에 새기고 그의 옆구리에 새겼습니다. 이스라엘 대제사장의 가장 훌륭한 장식품은 이스라엘 지파의 이름들이 새겨진 흉배였습니다. 마찬가지로 그리스도께서 가장 귀히 여기는 보물도 그의 택자들 이름이 간직된 그의 흉배입니다. 우리는 주님의 온전하심에 대해 묵상하는 일을 자주 잊어버리지만 주님은 끊임없이 우리들을 기억하십니다. 따라서 이전에 주님을 자주 망각했던 우리 자신을 책망하며 이제부터라도 주님을 잘 기억할 수 있는 은혜를 달라고 기도합시다. 여호와여, 우리 영혼의 두 눈에 당신 아들의 형상을 새겨 주소서.
+          </p>
+        </div>
+
+        <div class="apply-prayer-box">
+          <strong>🙏 오늘의 적용 기도</strong><br>
+          영원 전부터 우리를 택하시고 대제사장의 흉배처럼 우리의 이름을 주님의 손과 마음에 새기신 하나님 아버지, 우리는 분주한 일상 속에서 주님의 은혜를 자주 망각하지만 주님은 단 한 순간도 우리를 잊지 않으심을 감사드립니다. 우리의 연약함과 망각을 용서하시고, 오늘도 영혼의 두 눈에 독생자 예수 그리스도의 형상을 깊이 새겨 첫사랑의 인애와 순종으로 주님만 따르게 하옵소서. 예수님의 이름으로 기도드립니다. 아멘.
+        </div>
+
+        <div class="bible-read-box">
+          <div class="bible-read-title">📖 오늘 성경 읽기 / 요한일서 1-5장</div>
+          <a href="https://www.youtube.com/results?search_query=%EB%93%9C%EB%9D%BC%EB%A7%88%EB%B0%94%EC%9D%B4%EB%B8%94+%EC%9A%94%ED%95%9C%EC%9D%BC%EC%84%9C+%EB%82%AD%EB%8F%85" target="_blank" rel="noopener noreferrer" class="yt-bible-btn">
+            🎧 드라마바이블 요한일서 낭독 듣기
+          </a>
+        </div>
+
+        <div class="quiz-box">
+          <div style="font-weight:800; color:#1e3a8a; margin-bottom:8px;">✏️ 오늘의 말씀 퀴즈</div>
+          <div class="quiz-q">33. 우리가 범죄하지 않았다고 말하는 것은 누구를 거짓말쟁이로 만드는 것인가? (요일1:10)</div>
+          <div class="quiz-q" style="margin-bottom:0;">34. “무릇 ( &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; )께로부터 난 자마다 세상을 이기느니라 세상을 이기는 승리는 이것이니 우리의 ( &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; )이니라” (요일5:4)</div>
+        </div>
+
+        <button type="button" class="accordion-btn" onclick="toggleAccordion(this)">💡 정답 및 오늘 성경 읽기 영적 해설 보기</button>
+        <div class="accordion-panel">
+          <p><strong>[퀴즈 정답]</strong><br>
+          33번: <strong>하나님</strong> (요일 1:10)<br>
+          34번: <strong>하나님 / 믿음</strong> (요일 5:4)</p>
+          <hr style="margin:10px 0; border:0; border-top:1px solid #bfdbfe;">
+          <p><strong>[요한일서 1-5장 영적 핵심 해설]</strong><br>
+          요한일서 전체(1-5장)는 <strong>'빛이시며 사랑이신 하나님과의 사귐 안에서 죄를 자백하고 형제를 사랑하며 믿음으로 세상을 이기는 영생의 확신'</strong>이라는 주제로 관통합니다. 1장과 2장은 하나님이 빛이심을 선포하며 죄를 자백할 때 예수님의 피로 깨끗하게 하시고, 계명을 지키는 순종으로 주님 안에 거함을 증거합니다. 3장과 4장은 하나님의 자녀 된 신분과 서로 사랑하라는 새 계명의 본질(하나님이 먼저 우리를 사랑하심)을 드러내며, 5장은 <strong>하나님</strong>께로부터 난 자마다 우리의 <strong>믿음</strong>으로 세상을 이기고 영생을 소유했음을 확증합니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2026년 12월 18일 금요일 -->
+    <div id="qt_fri" class="day-section">
+      <div class="card">
+        <div class="qt-header">
+          <div class="qt-date">2026년 12월 18일 금요일</div>
+          <h2 class="qt-title">옷을 찢지 말고 마음을 찢고</h2>
+          <div class="qt-verse-box">
+            [요엘 2:13]<br>
+            “너희는 옷을 찢지 말고 마음을 찢고 너희 하나님 여호와께로 돌아올지어다 그는 은혜로우시며 자비로우시며 노하기를 더디하시며 인애가 크시사 뜻을 돌이켜 재앙을 내리지 아니하시나니”
+          </div>
+        </div>
+
+        <div class="qt-body">
+          <span class="sub-head">[1. 외식적 종교 의식의 한계와 참회개의 무게]</span>
+          <p>
+            옷을 찢는다든가 종교적 감정을 나타내는 다른 외적 표시들은 나타내기는 쉬운 반면 위선적일 때가 많습니다. 그러나 참회개는 이보다 훨씬 더 어려운 일이기 때문에 결과적으로 훨씬 적게 일어납니다. 사람들은 아주 복잡하고 자세하게 규정된 의식들을 준수하려 듭니다. 이런 것들은 육을 기쁘게 하는 것들이기 때문입니다. 그러나 참기독교는 사람을 너무 겸손하게 만들고 그 마음의 동기까지 철저히 조사하기 때문에 세상적인 인간의 취향에는 잘 맞지 않습니다. 사람들은 겉이 화려해 보이고 세상적이며 얄팍한 것을 선호합니다. 외적인 종교 의식을 준수하는 것은 우리에게 일시적인 만족감을 줍니다. 우리의 눈과 귀를 즐겁게 해주고, 자만심을 부풀려 주며, 자기 의를 세워 줍니다. 그러나 궁극적으로는 우리를 기만하는 것입니다. 우리 영혼이 사망의 강을 건너 심판대 앞에 섰을 때는 종교 의식보다 더 실속 있는 어떤 것이 있어야 하기 때문입니다. 참경건을 떠난 모든 신앙 생활은 완전히 헛된 것입니다. 진지한 마음 없이 드리는 모든 종류의 예배는 하나의 속임수로 천국의 위엄을 조롱하는 뻔뻔스러운 짓입니다.
+          </p>
+
+          <span class="sub-head">[2. 성령께서 일으키시는 깊고 겸손한 슬픔]</span>
+          <p>
+            마음을 찢는다는 것은 성령의 역사로 이루어진 것으로 진지하고 엄숙하게 느낄 수 있는 것입니다. 그것은 개인적으로 은밀히 체험하는 슬픔입니다. 단순히 어떤 의식을 지키는 형식 속에서가 아니라 성도의 마음속 깊은 곳에서 역사하시며 그 영혼을 움직이시는 성령의 역사에 의해 체험되는 슬픔입니다. 단순히 말로 설명되거나 믿어질 수 있는 그런 것이 아니라 하나님의 살아 있는 모든 자녀들이 그 마음속 깊은 곳에서 아주 예민하고 민감하게 느낄 수 있는 것입니다. 그것은 사람을 굉장히 겸손케 만들며 죄를 완전히 추방합니다. 그러나 동시에 자기를 낮추지 않는 교만한 영들은 도저히 받을 수 없는 자비로운 위로를 받을 수 있게 해주는 달콤한 준비이기도 합니다. 그것은 오직 하나님의 택자들에게만 속한 것이기 때문에 분명히 차별적입니다.
+          </p>
+
+          <span class="sub-head">[3. 대리석 같은 마음을 찢는 갈보리의 부르짖음]</span>
+          <p>
+            본문 말씀은 우리에게 마음을 찢으라고 명합니다. 그러나 우리의 자연적인 마음은 대리석만큼이나 단단하니 어떻게 그 마음을 찢어야 할까요? 그 마음을 갈보리로 가지고 가야 합니다. 죽어가던 구주의 음성에 바위들이 단번에 터졌는데 주님의 그 음성은 지금도 여전히 강력합니다. 오 복되신 성령이여, 우리로 하여금 예수님이 죽어가시며 부르짖은 그 부르짖음 소리를 듣게 해주소서. 그러면 애통할 때 그 옷을 찢었던 사람들처럼 우리의 마음도 찢어질 것입니다.
+          </p>
+        </div>
+
+        <div class="apply-prayer-box">
+          <strong>🙏 오늘의 적용 기도</strong><br>
+          외모가 아니라 중심을 보시는 하나님 아버지, 겉으로 드러나는 종교적 형식과 습관에 안주하며 정작 돌처럼 굳어진 마음을 찢지 못했던 외식을 회개합니다. 오 복되신 성령님, 우리의 완악한 마음을 갈보리 십자가 앞으로 이끌어 주시고, 구주 예수님의 마지막 부르짖음을 듣게 하사 참된 애통과 겸손으로 마음을 찢고 여호와께 온전히 돌아가게 하옵소서. 예수님의 이름으로 기도드립니다. 아멘.
+        </div>
+
+        <div class="bible-read-box">
+          <div class="bible-read-title">📖 오늘 성경 읽기 / 요한이서</div>
+          <a href="https://www.youtube.com/results?search_query=%EB%93%9C%EB%9D%BC%EB%A7%88%EB%B0%94%EC%9D%B4%EB%B8%94+%EC%9A%94%ED%95%9C%EC%9D%B4%EC%84%9C+%EB%82%AD%EB%8F%85" target="_blank" rel="noopener noreferrer" class="yt-bible-btn">
+            🎧 드라마바이블 요한이서 낭독 듣기
+          </a>
+        </div>
+
+        <div class="quiz-box">
+          <div style="font-weight:800; color:#1e3a8a; margin-bottom:8px;">✏️ 오늘의 말씀 퀴즈</div>
+          <div class="quiz-q">35. “너희는 ( &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ) 우리가 일한 것을 잃지 말고 오직 온전한 상을 받으라” (요이1:8)</div>
+          <div class="quiz-q" style="margin-bottom:0;">36. “부녀여, 내가 이제 네게 구하노니 서로 ( &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; )하자 이는 (새 계명) 같이 네게 쓰는 것이 아니요 ( &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; )부터 우리가 가진 것이라” (요이1:5)</div>
+        </div>
+
+        <button type="button" class="accordion-btn" onclick="toggleAccordion(this)">💡 정답 및 오늘 성경 읽기 영적 해설 보기</button>
+        <div class="accordion-panel">
+          <p><strong>[퀴즈 정답]</strong><br>
+          35번: <strong>스스로 삼가</strong> (요이 1:8)<br>
+          36번: <strong>사랑 / 처음</strong> (요이 1:5)</p>
+          <hr style="margin:10px 0; border:0; border-top:1px solid #bfdbfe;">
+          <p><strong>[요한이서 영적 핵심 해설]</strong><br>
+          요한이서 전체(1장)는 <strong>'진리 안에서 행하며 서로 사랑하되, 미혹하는 거짓 교훈을 단호히 경계하여 온전한 상을 지키는 믿음'</strong>이라는 하나의 주제로 집약됩니다. 사도 요한은 성도들이 진리 가운데 걸어가는 것을 기뻐하며 <strong>처음</strong>부터 받은 계명대로 서로 <strong>사랑</strong>할 것을 당부하는 동시에, 예수 그리스도의 성육신을 부인하는 적그리스도의 미혹에 빠지지 않도록 <strong>스스로 삼가</strong> 진리 안에 끝까지 거하여 하나님께 온전한 상급을 받도록 권면합니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2026년 12월 19일 토요일 -->
+    <div id="qt_sat" class="day-section">
+      <div class="card">
+        <div class="qt-header">
+          <div class="qt-date">2026년 12월 19일 토요일</div>
+          <h2 class="qt-title">일을 작정하기는 여호와께 있느니라</h2>
+          <div class="qt-verse-box">
+            [잠언 16:33]<br>
+            “제비는 사람이 뽑으나 모든 일을 작정하기는 여호와께 있느니라”
+          </div>
+        </div>
+
+        <div class="qt-body">
+          <span class="sub-head">[1. 전 인생과 세밀한 섭리를 주관하시는 하나님]</span>
+          <p>
+            일을 작정하는 것이 여호와께 있다면 우리의 전인생은 누가 결정하겠습니까? 제비 뽑는 것 같은 단순한 행위마저 하나님께서 인도하신다면, 우리의 전인생에서 일어나는 사건들이야 더 말해 무엇하겠습니까? 특히 우리의 복되신 주님께서 “너희에게는 머리털까지 다 세신 바 되었나니 참새 한 마리도 너희 아버지께서 허락지 아니하시면 땅에 떨어지지 아니하리라”(마 10:29-30)고 말씀하신 걸 보면 이것은 사실입니다.
+          </p>
+
+          <span class="sub-head">[2. 염려를 내려놓고 순종과 공급을 맡기는 삶]</span>
+          <p>
+            사랑하는 여러분, 이 사실을 항상 기억하십시오. 그러면 마음이 평온해질 것입니다. 이 사실을 생각하면 마음이 염려로부터 해방되어 그리스도인답게 인내하는 가운데 침착하고 명랑하게 행동할 수 있게 될 것입니다. 사람이 염려하면 믿음으로 기도할 수 없습니다. 이 세상 일로 많은 걱정을 하면 주님을 잘 섬기지 못하고 오직 자기 생각만 하게 됩니다. “먼저 하나님의 나라와 그 의를 구하십시오.” 그러면 모든 것이 더해질 것입니다. 자신의 운명과 처지에 대해 안달하지 마십시오. 그것은 자기 일은 등한히 하면서 쓸데없이 그리스도의 일에 참견하는 짓입니다. 자신이 할 일은 순종이라는 사실을 망각한 채 “우리의 필요를 공급하기 위해” 애쓰는 행위입니다. 그러니 지혜롭게 순종하는 일에만 신경을 쓰십시오. 그리고 우리의 필요를 공급하는 일은 그리스도께 일임하십시오.
+          </p>
+          <p>
+            와서 하나님 아버지의 창고를 한번 조사해 보십시오. 하나님께 그렇게 많이 쌓아 놓고도 여러분을 굶어 죽게 내버려 두실 거냐고 한번 여쭤 보십시오! 자비로운 하나님의 마음을 보십시오. 지금까지 하나님의 마음이 자비롭지 않은 적이 있었습니까? 한번도 없었습니다. 그의 측량할 수 없는 지혜를 보십시오. 그 지혜가 잘못되는 적도 있을까요? 무엇보다도 여러분의 중보자 되신 예수 그리스도를 바라보십시오. 그리고 여러분 자신에게 이렇게 물어보십시오. 그 주님께서 나를 위해 간청하고 계신데 하나님 아버지께서 나를 박대하실 수 있을까라고 말입니다. 참새까지 기억하시는 하나님, 그 하나님께서 과연 그의 불쌍한 자녀 중 한 사람이라도 잊어버리실까요? “네 짐을 여호와께 맡겨 버리라 너를 붙드시고 의인의 요동함을 영영히 허락지 아니하시리로다”(시 55:22).
+          </p>
+
+          <span class="sub-head">[3. 낮은 자리에서도 하나님의 뜻을 영광으로 삼는 고백]</span>
+          <p>
+            “내 영혼아, 네가 처해 있는 낮은 지위를 행복으로 알고 어떤 희망이나 소원도 높이 평가하거나 대단하게 생각지 말라. 하나님의 뜻이라고 생각되는 것을 너의 영광으로 알고 그 뜻의 부요함을 네 것으로 삼아라.”
+          </p>
+        </div>
+
+        <div class="apply-prayer-box">
+          <strong>🙏 오늘의 적용 기도</strong><br>
+          머리털까지 다 세시며 모든 일을 작정하시는 전능하신 하나님 아버지, 우리의 필요를 공급하시는 주님의 일에 쓸데없이 참견하며 내일 일을 염려했던 불신앙을 회개합니다. 이제 우리의 짐을 여호와께 온전히 맡겨 버리고, 오직 오늘 주신 말씀에 지혜롭게 순종하며 하나님의 뜻이 이루어지는 것 자체를 가장 큰 영광과 행복으로 삼아 평안히 살아가게 하옵소서. 예수님의 이름으로 기도드립니다. 아멘.
+        </div>
+
+        <div class="bible-read-box">
+          <div class="bible-read-title">📖 오늘 성경 읽기 / 요한삼서</div>
+          <a href="https://www.youtube.com/results?search_query=%EB%93%9C%EB%9D%BC%EB%A7%88%EB%B0%94%EC%9D%B4%EB%B8%94+%EC%9A%94%ED%95%9C%EC%82%BC%EC%84%9C+%EB%82%AD%EB%8F%85" target="_blank" rel="noopener noreferrer" class="yt-bible-btn">
+            🎧 드라마바이블 요한삼서 낭독 듣기
+          </a>
+        </div>
+
+        <div class="quiz-box">
+          <div style="font-weight:800; color:#1e3a8a; margin-bottom:8px;">✏️ 오늘의 말씀 퀴즈</div>
+          <div class="quiz-q">37. 요한이 세 가지 간구하는 것들은? (요삼1:2)</div>
+          <div class="quiz-q" style="margin-bottom:0;">38. 악을 행하는 자는 어떻게 되는가? (요삼1:11)</div>
+        </div>
+
+        <button type="button" class="accordion-btn" onclick="toggleAccordion(this)">💡 정답 및 오늘 성경 읽기 영적 해설 보기</button>
+        <div class="accordion-panel">
+          <p><strong>[퀴즈 정답]</strong><br>
+          37번: <strong>영혼이 잘됨 같이 범사에 잘되고 강건하기를 간구함</strong> (요삼 1:2)<br>
+          38번: <strong>하나님을 뵈옵지 못하였느니라</strong> (요삼 1:11)</p>
+          <hr style="margin:10px 0; border:0; border-top:1px solid #bfdbfe;">
+          <p><strong>[요한삼서 영적 핵심 해설]</strong><br>
+          요한삼서 전체(1장)는 <strong>'진리 안에서 행하며 복음의 동역자들을 신실하게 섬기는 거룩한 환대와 선행의 삶'</strong>이라는 하나의 주제로 완결됩니다. 사도 요한은 가이오의 영적 건강을 축복하며 그의 <strong>영혼이 잘됨 같이 범사에 잘되고 강건하기를</strong> 기도하고, 으뜸 되기를 좋아하는 디오드레베의 악한 본을 따르지 말고 선한 본을 따라 진리를 위해 함께 일하는 자가 될 때 <strong>하나님께 속하여 하나님을 뵈옵는</strong> 복된 성도가 됨을 교훈합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. 성막형 기도 섹션 ==================== -->
+  <section id="tab_prayer" class="main-section">
+    <div class="tabernacle-wrap">
+      <div class="card" style="background:linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border-color:#86efac; text-align:center;">
+        <div style="font-size:14px; font-weight:700; color:#15803d; margin-bottom:4px;">새에덴교회 영성 기도 가이드</div>
+        <h2 style="font-size:22px; font-weight:800; color:#14532d;">성막형 기도</h2>
+      </div>
+
+      <!-- 시작하는 기도 -->
+      <div class="prayer-stage">
+        <div class="prayer-stage-title">시작하는 기도 - 하나님께 나아갑니다</div>
+        <div class="prayer-text">
+          <p>
+            거룩하시고 전능하신 하나님 아버지! 오늘도 생명을 주시고 새로운 하루를 허락하시며, 주님 앞에 나아와 기도하게 하시니 감사와 찬양을 올려드립니다.
+          </p>
+          <p>
+            하늘과 땅을 지으시고 역사를 주관하시는 하나님, 모든 영광과 존귀와 찬송을 홀로 받아 주옵소서. 이 시간 세상의 염려와 분주함을 내려놓습니다. 사람의 생각과 욕심과 고집을 내려놓고 오직 하나님께 마음을 집중하게 하옵소서.
+          </p>
+          <p>
+            성령님, 이 기도의 시간을 친히 인도하여 주옵소서. 형식적인 기도가 아니라 마음과 영혼을 다하여 하나님을 만나게 하시고, 우리의 기도가 하나님의 뜻에 합당한 기도가 되게 하옵소서.
+          </p>
+          <p style="margin-bottom:0;">
+            우리가 성막의 길을 따라 기도하지만, 우리의 유일한 중보자이시며 하나님께 나아가는 길이 되시는 예수 그리스도를 의지합니다. 예수님의 이름으로 하나님 앞에 나아갑니다.
+          </p>
+        </div>
+      </div>
+
+      <!-- 1. 성막의 문 -->
+      <div class="prayer-stage">
+        <div class="prayer-stage-title">1. 성막의 문 : 유일한 구원의 길</div>
+        <div class="prayer-text">
+          <p>
+            하나님 아버지! 성막의 문이 하나였던 것처럼 하나님께 나아가는 유일한 길이신 예수 그리스도를 바라봅니다. 예수님께서 친히 길이요 진리요 생명이 되어 주셨으니 감사합니다.
+          </p>
+          <p>
+            주님, 나의 인생을 돌아보면 모든 것이 은혜였습니다. 내가 알지 못하는 순간에도 지켜 주셨고, 내가 넘어졌을 때에도 붙들어 주셨으며, 내가 낙심했을 때에도 다시 일어설 힘을 주셨습니다.
+          </p>
+          <p>
+            오늘도 감사함으로 주님의 문에 들어가게 하옵소서. 내 입술에서 불평과 원망을 거두어 주시고 감사와 찬송이 흘러나오게 하옵소서.
+          </p>
+          <p style="margin-bottom:0;">
+            나의 가정이 감사하는 가정이 되게 하시고, 우리 교회가 찬양하는 교회가 되게 하시며, 우리의 삶이 하나님께 영광을 돌리는 예배가 되게 하옵소서.
+          </p>
+        </div>
+      </div>
+
+      <!-- 2. 번제단 -->
+      <div class="prayer-stage">
+        <div class="prayer-stage-title">2. 번제단 : 십자가의 보혈과 산 제물</div>
+        <div class="prayer-text">
+          <p>
+            사랑의 하나님 아버지! 번제단 앞에 서서 예수 그리스도의 십자가를 바라봅니다. 죄로 말미암아 하나님과 멀어졌던 우리를 구원하시기 위해 독생자 예수님을 보내 주신 그 크신 사랑에 감사드립니다. 예수님께서 나의 죄를 담당하시고 십자가에서 자신을 단번에 드리심으로 구원의 길을 열어 주셨으니 감사합니다.
+          </p>
+          <p>
+            주님, 십자가 앞에서 나의 교만과 자랑을 내려놓습니다. 내 의로움으로 구원받는 것이 아니라 오직 예수님의 은혜로 구원받았음을 고백합니다.
+          </p>
+          <p>
+            주님의 보혈의 은혜를 의지합니다. 우리의 양심을 정결하게 하시고 죄책감과 정죄감에 매이지 않게 하시며, 용서받은 하나님의 자녀로 담대하게 살아가게 하옵소서.
+          </p>
+          <p style="margin-bottom:0;">
+            나의 욕심과 자기중심적인 삶을 내려놓고 주님께 나의 삶을 드립니다. 나의 시간과 물질과 재능과 가정과 미래를 주님의 손에 맡깁니다. 주님, 나의 삶 전체가 하나님께 드리는 산 제물이 되게 하옵소서.
+          </p>
+        </div>
+      </div>
+
+      <!-- 3. 물두멍 -->
+      <div class="prayer-stage">
+        <div class="prayer-stage-title">3. 물두멍 : 회개와 정결한 마음</div>
+        <div class="prayer-text">
+          <p>
+            거룩하신 하나님! 물두멍 앞에서 나 자신을 돌아봅니다. 우리의 마음과 생각과 언어와 행동을 살펴 주옵소서.
+          </p>
+          <p>
+            사람에게는 드러나지 않았지만 하나님께서 아시는 모든 죄와 허물을 용서하여 주옵소서. 시기와 질투와 미움과 원망과 교만을 씻어 주옵소서. 다른 사람을 판단하고 정죄했던 마음을 용서하여 주시고, 상처를 주었던 말과 행동을 돌이키게 하옵소서.
+          </p>
+          <p style="margin-bottom:0;">
+            성령님, 우리의 마음을 정결하게 하시고 새롭게 하옵소서. 우리의 눈이 선한 것을 바라보게 하시고, 우리의 귀가 하나님의 말씀을 듣게 하시며, 우리의 입술이 생명을 살리는 말을 하게 하옵소서. 말씀으로 생각을 새롭게 하시고, 거룩한 생활을 통하여 예수님의 성품을 닮아가게 하옵소서.
+          </p>
+        </div>
+      </div>
+
+      <!-- 4. 성소 -->
+      <div class="prayer-stage">
+        <div class="prayer-stage-title">4. 성소 : 말씀, 성령, 그리고 기도의 불꽃</div>
+        <div class="prayer-text">
+          <p>
+            거룩하신 하나님 아버지! 이제 휘장을 지나 은혜의 성소 안으로 들어갑니다. 성소 안에 들어가는 이 순간부터 우리를 성령님이 거하시는 아름다운 성전으로, 하나님이 기뻐 받으시는 거룩한 제물로, 이 땅을 중보하는 신령한 제사장으로 구별하여 주옵소서.
+          </p>
+          <p>
+            생명의 떡이 되시는 예수님! 우리의 영혼이 세상의 것으로 만족하지 않게 하시고 오직 하나님의 말씀으로 충만하게 하옵소서. 날마다 기록된 생명의 양식(Written Words)을 사모함으로 읽고 묵상하게 하시며, 지금 이 자리에서 우리에게 직접 들려주시는 주님의 세미한 음성(Speaking Words)에도 귀를 기울이게 하옵소서.
+          </p>
+          <p>
+            주님의 말씀이 우리가 가는 길에 등불과 빛이 되어, 세상의 가치관에 헤매지 않고 진리의 세계로 바르게 나아가게 하옵소서. 말씀을 지식으로만 쌓아 두지 않고 마음에 깊이 새겨 삶으로 순종하게 하시며, 우리를 말씀 맡은 자로 세워 주옵소서.
+          </p>
+          <p>
+            우리 가정의 식탁마다 감사가 넘치게 하시고, 우리 영혼에 차고 넘치는 말씀의 생명이 가정과 새에덴교회를 통하여 이 땅에 충만하게 흘러가게 하옵소서.
+          </p>
+          <p>
+            참 빛 되시는 주님! 어둠 가운데 있는 우리의 내면을 주님의 빛으로 환하게 밝혀 주옵소서. 주님이 빛으로 오셨기에 우리 안에 숨기고 싶었던 음습한 죄성과 두려움의 흑암들이 물러가고, 밝음과 생명과 변화의 역사가 나타남을 감사합니다. 성령님, 우리 안에 더욱 풍성한 기름부음으로 역사하여 주옵소서. 우리의 생각과 감정과 의지를 다스려 주시고, 사랑과 희락과 화평과 오래 참음과 자비와 양선과 충성과 온유와 절제의 열매가 삶에 풍성히 맺히게 하옵소서.
+          </p>
+          <p>
+            우리를 하나님의 아들과 장자로, 하나님 나라의 상속자로, 이 땅을 책임지는 왕 같은 제사장으로 굳건히 세워 주옵소서. 성령의 충만함으로 우리의 영적 갈증이 해갈되게 하시고, 우리에게서 생수의 강이 흘러나와 목마른 수많은 영혼을 적시며 오대양 육대주까지 흘러가게 하옵소서. 우리 새에덴교회가 세상의 어둠을 밝히는 거룩한 빛의 공동체가 되게 하옵소서.
+          </p>
+          <p>
+            기도를 들으시는 하나님! 오직 주님께만 예배의 향, 기도의 향을 피워 드리기 위해 분향단 앞에 섭니다. 우리의 기도가 형식에 머물지 않게 하시고 하나님을 향한 진실한 사랑과 믿음의 고백이 되게 하옵소서. 감사의 기도와 회개의 기도와 간구의 기도가 끊이지 않게 하시고, 응답이 더딜 때에도 낙심하지 않으며 하나님의 선하심을 끝까지 신뢰하게 하옵소서.
+          </p>
+          <p style="margin-bottom:0;">
+            나 자신만을 위한 기도에서 벗어나 이웃과 열방의 아픔을 품고 기도하게 하시며, 아버지의 이름이 거룩히 여김을 받으시고 뜻이 하늘에서 이룬 것 같이 땅에서도, 우리 교회와 가정과 삶 속에서도 온전히 이루어지게 하옵소서. 우리의 삶 자체가 주님의 향취를 드러내는 예수님의 향기가 되게 하시고, 타락한 이 세상이 속히 우리 주와 그리스도께서 다스리시는 새 하늘과 새 땅으로 변화되게 하옵소서.
+          </p>
+        </div>
+      </div>
+
+      <!-- 5. 지성소 -->
+      <div class="prayer-stage">
+        <div class="prayer-stage-title">5. 지성소 : 하나님의 임재와 동행</div>
+        <div class="prayer-text">
+          <p>
+            거룩하시고 영광스러우신 하나님 아버지! 이제 지성소를 묵상하며 하나님의 임재를 사모합니다. 언약궤와 속죄소를 생각하며 하나님의 신실하신 약속과 긍휼을 바라봅니다. 하나님은 언약을 지키시는 분이시며, 죄인을 불쌍히 여기시고 은혜를 베푸시는 분이심을 믿습니다.
+          </p>
+          <p>
+            주님, 예수 그리스도의 십자가로 열어 주신 새롭고 산 길을 따라 은혜의 보좌 앞으로 나아갑니다. 나의 뜻을 이루기보다 하나님의 뜻이 이루어지기를 원합니다. 나의 계획을 앞세우기보다 하나님의 인도하심을 구합니다. 나의 욕심을 채우기보다 하나님의 나라와 의를 먼저 구하게 하옵소서.
+          </p>
+          <p>
+            주님의 임재 안에서 나의 영혼이 평안을 얻게 하시고, 주님의 음성에 귀 기울이며 주님과 동행하는 사람이 되게 하옵소서.
+          </p>
+          <p style="margin-bottom:0;">
+            하나님, 나의 삶의 주인은 내가 아니라 주님이심을 고백합니다.
+          </p>
+        </div>
+      </div>
+
+      <!-- 6. 중보기도 -->
+      <div class="prayer-stage">
+        <div class="prayer-stage-title">6. 중보기도 : 세상을 품는 마음</div>
+        <div class="prayer-text">
+          <p>하나님 아버지! 이제 주님의 마음으로 세상을 품고 기도합니다.</p>
+
+          <div class="intercession-sub">첫째, 나 자신을 위하여 기도합니다.</div>
+          <p>
+            주님, 나의 믿음을 굳건하게 하옵소서. 어떤 상황에서도 주님을 신뢰하게 하시고, 시험과 유혹 가운데서 믿음을 지키게 하옵소서. 말씀과 기도로 날마다 성장하게 하시고, 겸손과 사랑으로 주님을 닮아가게 하옵소서.
+          </p>
+
+          <div class="intercession-sub">둘째, 가정과 자녀를 위하여 기도합니다.</div>
+          <p>
+            우리의 가정을 주님의 손에 올려드립니다. 부부가 서로 사랑하고 존중하게 하시며, 부모와 자녀가 믿음으로 하나 되게 하옵소서. 자녀들의 진로와 미래를 인도하여 주시고, 다음 세대가 세상의 가치관에 흔들리지 않고 하나님을 사랑하는 믿음의 사람으로 자라게 하옵소서.
+          </p>
+
+          <div class="intercession-sub">셋째, 새에덴교회를 위하여 기도합니다.</div>
+          <p>
+            우리 교회를 주님의 손에 올려드립니다. 예배의 감격이 있는 교회가 되게 하옵소서. 삶에 회복이 있는 교회가 되게 하옵소서. 하나님 나라를 이루어 가는 교회가 되게 하옵소서. 열방을 제자 삼는 교회가 되게 하옵소서. 담임목회자와 모든 교역자에게 성령의 충만함과 말씀의 권세와 목양의 지혜를 더하여 주옵소서. 모든 직분자와 성도들이 서로 사랑하고 섬기며, 한마음으로 교회를 세워 가게 하옵소서. 새가족들이 믿음 안에 잘 정착하게 하시고, 병중에 있는 성도들과 어려움을 겪는 가정에 회복과 위로를 베풀어 주옵소서.
+          </p>
+
+          <div class="intercession-sub">넷째, 나라와 민족을 위하여 기도합니다.</div>
+          <p>
+            이 나라와 민족을 긍휼히 여겨 주옵소서. 지도자들에게 지혜와 공의와 책임감을 주시고, 사회에 정의와 평화가 이루어지게 하옵소서. 분열과 갈등이 있는 곳에 화해와 용서가 있게 하시며, 소외된 이웃과 어려운 이들을 돌아보는 따뜻한 사회가 되게 하옵소서.
+          </p>
+
+          <div class="intercession-sub">다섯째, 열방과 선교를 위하여 기도합니다.</div>
+          <p style="margin-bottom:0;">
+            복음이 땅끝까지 전파되게 하옵소서. 선교사들과 선교 현장을 지켜 주시고, 복음을 전하는 모든 사역자에게 능력과 지혜를 더하여 주옵소서. 새에덴교회가 열방을 품고 기도하며 복음을 전하는 선교적 교회가 되게 하옵소서.
+          </p>
+        </div>
+      </div>
+
+      <!-- 7. 파송의 기도 -->
+      <div class="prayer-stage">
+        <div class="prayer-stage-title">7. 파송의 기도 : 세상으로 나아가는 발걸음</div>
+        <div class="prayer-text">
+          <p>
+            사랑의 하나님 아버지! 이제 기도를 마치고 삶의 현장으로 나아갑니다. 성막에서 경험한 은혜가 예배당 안에만 머물지 않게 하시고 우리의 가정과 일터와 학교와 이웃 가운데 흘러가게 하옵소서.
+          </p>
+          <p>
+            우리가 만나는 사람들에게 예수님의 사랑을 나타내게 하시고, 우리의 말과 행동을 통하여 복음의 향기가 드러나게 하옵소서. 오늘 하루도 주님과 동행하게 하시고, 우리의 걸음을 인도하여 주옵소서.
+          </p>
+          <p>
+            어려움이 찾아와도 낙심하지 않게 하시고, 형통할 때에도 교만하지 않게 하옵소서. 모든 순간에 하나님을 기억하며 하나님의 영광을 위하여 살아가게 하옵소서.
+          </p>
+          <p style="margin-bottom:0;">
+            우리를 구원하시고 하나님께 나아가는 길이 되어 주신 예수 그리스도의 이름으로 기도드립니다. 아멘.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  // 최상단 대분류 탭 전환
+  function switchMainTab(btn, targetId) {
+    var btns = document.querySelectorAll('.main-tab-btn');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.remove('active');
+    }
+    btn.classList.add('active');
+
+    var sections = document.querySelectorAll('.main-section');
+    for (var j = 0; j < sections.length; j++) {
+      sections[j].classList.remove('active');
+    }
+    var target = document.getElementById(targetId);
+    if (target) {
+      target.classList.add('active');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // 주보 1~4면 서브탭 전환
+  function switchSubTab(btn, targetId) {
+    var btns = document.querySelectorAll('.sub-tab-btn');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.remove('active');
+    }
+    btn.classList.add('active');
+
+    var sections = document.querySelectorAll('.sub-section');
+    for (var j = 0; j < sections.length; j++) {
+      sections[j].classList.remove('active');
+    }
+    var target = document.getElementById(targetId);
+    if (target) {
+      target.classList.add('active');
+    }
+  }
+
+  // 주간 아침묵상 일~토 요일탭 전환
+  function switchDayTab(btn, targetId) {
+    var btns = document.querySelectorAll('.day-tab-btn');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.remove('active');
+    }
+    btn.classList.add('active');
+
+    var sections = document.querySelectorAll('.day-section');
+    for (var j = 0; j < sections.length; j++) {
+      sections[j].classList.remove('active');
+    }
+    var target = document.getElementById(targetId);
+    if (target) {
+      target.classList.add('active');
+    }
+  }
+
+  // 퀴즈 정답 및 영적 해설 아코디언 토글
+  function toggleAccordion(btn) {
+    var panel = btn.nextElementSibling;
+    if (panel) {
+      panel.classList.toggle('open');
+      if (panel.classList.contains('open')) {
+        btn.textContent = '🔼 정답 및 영적 해설 접기';
+      } else {
+        btn.textContent = '💡 정답 및 오늘 성경 읽기 영적 해설 보기';
+      }
+    }
+  }
+
+  // 헌금 계좌 복사 함수
+  function copyAccount() {
+    var accountText = '093-01-086130';
+    copyToClipboard(accountText, '새에덴교회 헌금 계좌번호(농협 ' + accountText + ')가 복사되었습니다.');
+  }
+
+  // 행복·건강 레터 웹전도지 주소 복사
+  function copyLetterUrl() {
+    var letterUrl = 'https://saeedench.netlify.app/letter.html';
+    copyToClipboard(letterUrl, '이웃에게 보내는 행복·건강 레터 웹전도지 주소가 복사되었습니다.');
+  }
+
+  // 원터치 공유하기 (모바일 Web Share API 지원 및 미지원 시 클립보드 복사)
+  function shareLetter() {
+    var letterUrl = 'https://saeedench.netlify.app/letter.html';
+    var shareData = {
+      title: '새에덴교회 행복·건강 레터',
+      text: '이웃에게 전하는 따뜻한 건강 상식과 마음의 쉼터, 새에덴교회 행복·건강 레터를 보내드립니다.',
+      url: letterUrl
+    };
+    if (navigator.share) {
+      navigator.share(shareData).catch(function() {});
+    } else {
+      copyToClipboard(letterUrl, '웹전도지 주소가 복사되었습니다. 카카오톡이나 문자에 붙여넣어 공유해 주세요!');
+    }
+  }
+
+  // 공통 클립보드 복사 유틸리티
+  function copyToClipboard(text, successMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function() {
+        alert(successMsg);
+      }).catch(function() {
+        fallbackCopy(text, successMsg);
+      });
+    } else {
+      fallbackCopy(text, successMsg);
+    }
+  }
+
+  function fallbackCopy(text, successMsg) {
+    var tempInput = document.createElement('input');
+    tempInput.value = text;
+    document.body.appendChild(tempInput);
+    tempInput.select();
+    document.execCommand('copy');
+    document.body.removeChild(tempInput);
+    alert(successMsg);
+  }
+</script>
+</body>
+</html>
