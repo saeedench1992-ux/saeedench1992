@@ -1,1004 +1,702 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>새에덴교회 | 기독교대한성결교회 (경기광주)</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --primary: #146c43;
-      --primary-dark: #0f5132;
-      --primary-light: #e8f5ee;
-      --accent: #f4b400;
-      --text-main: #1f2937;
-      --text-sub: #4b5563;
-      --bg-body: #f8fafc;
-      --white: #ffffff;
-      --border: #e5e7eb;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
-      color: var(--text-main);
-      background-color: var(--bg-body);
-      line-height: 1.6;
-      word-break: keep-all;
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    /* 상단 네비게이션 */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-container {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .logo-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--primary);
-      color: var(--white);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 18px;
-    }
-
-    .logo-text-wrap {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .logo-sub {
-      font-size: 11px;
-      color: var(--primary);
-      font-weight: 700;
-      line-height: 1.2;
-    }
-
-    .logo-title {
-      font-size: 19px;
-      font-weight: 800;
-      color: var(--text-main);
-      line-height: 1.2;
-    }
-
-    nav {
-      display: flex;
-      gap: 16px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text-sub);
-    }
-
-    nav a:hover {
-      color: var(--primary);
-    }
-
-    /* 교회 사진 중심 히어로 섹션 */
-    .hero {
-      background: linear-gradient(180deg, #eef7f1 0%, #f8fafc 100%);
-      padding: 36px 20px 56px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .hero-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 28px;
-      align-items: center;
-    }
-
-    .hero-photo-box {
-      background: var(--white);
-      border: 1px solid #d1e7dd;
-      border-radius: 20px;
-      padding: 18px;
-      box-shadow: 0 10px 28px rgba(15, 81, 50, 0.08);
-      text-align: center;
-    }
-
-    .hero-photo-box img {
-      width: 100%;
-      max-width: 720px;
-      height: auto;
-      display: block;
-      margin: 0 auto;
-      border-radius: 14px;
-    }
-
-    .hero-photo-caption {
-      margin-top: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--primary-dark);
-    }
-
-    .hero-copy {
-      text-align: left;
-    }
-
-    .hero-pill {
-      display: inline-block;
-      background: var(--primary-light);
-      color: var(--primary-dark);
-      border: 1px solid #b7e4c7;
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 14px;
-    }
-
-    .hero h1 {
-      font-size: clamp(26px, 4.2vw, 36px);
-      font-weight: 800;
-      line-height: 1.32;
-      color: var(--text-main);
-      margin-bottom: 12px;
-    }
-
-    .hero-motto {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--primary-dark);
-      margin-bottom: 10px;
-    }
-
-    .hero p {
-      font-size: 15px;
-      color: var(--text-sub);
-      margin-bottom: 22px;
-    }
-
-    .hero-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .btn-jubo {
-      background: var(--accent);
-      color: #1f2937;
-      font-weight: 800;
-      padding: 13px 20px;
-      border-radius: 12px;
-      font-size: 15px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-      transition: transform 0.15s ease;
-    }
-
-    .btn-jubo:hover {
-      transform: translateY(-2px);
-    }
-
-    .btn-outline {
-      background: var(--white);
-      color: var(--primary-dark);
-      border: 1px solid #b7e4c7;
-      font-weight: 700;
-      padding: 13px 18px;
-      border-radius: 12px;
-      font-size: 15px;
-      transition: background 0.15s ease;
-    }
-
-    .btn-outline:hover {
-      background: var(--primary-light);
-    }
-
-    /* 퀵 메뉴 바 */
-    .quick-bar {
-      max-width: 960px;
-      margin: -26px auto 32px;
-      padding: 0 20px;
-      position: relative;
-      z-index: 10;
-    }
-
-    .quick-grid {
-      background: var(--white);
-      border-radius: 16px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
-      border: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      overflow: hidden;
-    }
-
-    .quick-item {
-      padding: 18px 10px;
-      text-align: center;
-      border-right: 1px solid var(--border);
-      transition: background 0.15s ease;
-    }
-
-    .quick-item:last-child {
-      border-right: none;
-    }
-
-    .quick-item:hover {
-      background: var(--primary-light);
-    }
-
-    .quick-icon {
-      font-size: 22px;
-      margin-bottom: 6px;
-      display: block;
-    }
-
-    .quick-label {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    /* 공통 섹션 */
-    .section {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 44px 20px;
-    }
-
-    .section-header {
-      text-align: center;
-      margin-bottom: 30px;
-    }
-
-    .section-tag {
-      display: inline-block;
-      color: var(--primary);
-      background: var(--primary-light);
-      font-size: 12px;
-      font-weight: 800;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-
-    .section-title {
-      font-size: 25px;
-      font-weight: 800;
-      color: var(--text-main);
-      margin-bottom: 6px;
-    }
-
-    .section-desc {
-      font-size: 14px;
-      color: var(--text-sub);
-    }
-
-    /* 온라인 주보 배너 카드 */
-    .jubo-card {
-      background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
-      border: 2px solid #bbf7d0;
-      border-radius: 18px;
-      padding: 28px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 20px;
-      box-shadow: 0 4px 16px rgba(20, 108, 67, 0.06);
-    }
-
-    .jubo-info h3 {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--primary-dark);
-      margin-bottom: 6px;
-    }
-
-    .jubo-info p {
-      font-size: 14px;
-      color: var(--text-sub);
-    }
-
-    .jubo-link-btn {
-      background: var(--primary);
-      color: var(--white);
-      font-weight: 700;
-      padding: 13px 24px;
-      border-radius: 12px;
-      font-size: 15px;
-      white-space: nowrap;
-    }
-
-    .jubo-link-btn:hover {
-      background: var(--primary-dark);
-    }
-
-    /* 유튜브 말씀·묵상·찬양 3열 그리드 */
-    .video-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .video-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .video-card-head {
-      padding: 18px 18px 14px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .video-badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--primary);
-      background: var(--primary-light);
-      padding: 3px 9px;
-      border-radius: 6px;
-      margin-bottom: 6px;
-    }
-
-    .video-card-head h3 {
-      font-size: 17px;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-
-    .video-card-head p {
-      font-size: 13px;
-      color: var(--text-sub);
-    }
-
-    .video-wrapper {
-      position: relative;
-      width: 100%;
-      padding-bottom: 56.25%;
-      background: #111827;
-      overflow: hidden;
-    }
-
-    .video-wrapper iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    /* 썸네일 직접 연결 플레이어 */
-    .yt-thumb-link {
-      position: absolute;
-      inset: 0;
-      display: block;
-      background: #0f291e;
-    }
-
-    .yt-thumb-link img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.88;
-      transition: transform 0.25s ease, opacity 0.25s ease;
-    }
-
-    .yt-thumb-link:hover img {
-      transform: scale(1.03);
-      opacity: 1;
-    }
-
-    .yt-thumb-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to bottom, rgba(0,0,0,0.58) 0%, rgba(0,0,0,0.12) 45%, rgba(0,0,0,0.68) 100%);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 12px 14px;
-      color: #fff;
-    }
-
-    .yt-thumb-title {
-      font-size: 13.5px;
-      font-weight: 700;
-      text-shadow: 0 1px 4px rgba(0,0,0,0.85);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .yt-play-btn {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 58px;
-      height: 40px;
-      background: #ff0000;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.45);
-    }
-
-    .yt-play-btn::after {
-      content: "";
-      border-style: solid;
-      border-width: 8px 0 8px 14px;
-      border-color: transparent transparent transparent #ffffff;
-      margin-left: 3px;
-    }
-
-    .yt-watch-badge {
-      align-self: flex-end;
-      background: rgba(0,0,0,0.78);
-      padding: 4px 9px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .video-footer {
-      padding: 12px 18px;
-      background: #f9fafb;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12.5px;
-    }
-
-    .video-footer a {
-      color: var(--primary);
-      font-weight: 700;
-    }
-
-    /* 교회 소개 & 담임목사 인사 */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 24px;
-    }
-
-    .card-box {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 26px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
-    }
-
-    .card-box h3 {
-      font-size: 19px;
-      font-weight: 800;
-      color: var(--primary-dark);
-      margin-bottom: 14px;
-    }
-
-    .card-box p {
-      font-size: 14.5px;
-      color: var(--text-sub);
-      margin-bottom: 12px;
-    }
-
-    .pastor-sign {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px dashed var(--border);
-      font-weight: 700;
-      color: var(--text-main);
-      font-size: 14.5px;
-    }
-
-    .vision-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .vision-list li {
-      background: var(--primary-light);
-      padding: 13px 16px;
-      border-radius: 12px;
-      font-size: 14px;
-    }
-
-    .vision-list strong {
-      display: block;
-      color: var(--primary-dark);
-      font-size: 15px;
-      margin-bottom: 2px;
-    }
-
-    /* 예배 안내 표 */
-    .table-wrap {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14.5px;
-    }
-
-    th {
-      background: var(--primary);
-      color: var(--white);
-      font-weight: 700;
-      padding: 14px 16px;
-      text-align: left;
-    }
-
-    td {
-      padding: 14px 16px;
-      border-bottom: 1px solid var(--border);
-      color: var(--text-main);
-    }
-
-    tr:last-child td {
-      border-bottom: none;
-    }
-
-    tr:nth-child(even) td {
-      background: #fafafa;
-    }
-
-    /* 오시는 길 */
-    .location-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 26px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      align-items: center;
-    }
-
-    .loc-item {
-      margin-bottom: 14px;
-    }
-
-    .loc-item strong {
-      display: block;
-      font-size: 14px;
-      color: var(--primary);
-      margin-bottom: 3px;
-    }
-
-    .loc-item span {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text-main);
-    }
-
-    .map-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .map-btn {
-      display: block;
-      text-align: center;
-      padding: 13px 18px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 14.5px;
-    }
-
-    .map-naver {
-      background: #03c75a;
-      color: var(--white);
-    }
-
-    .map-kakao {
-      background: #fee500;
-      color: #191919;
-    }
-
-    .map-youtube {
-      background: #ff0000;
-      color: var(--white);
-    }
-
-    /* 푸터 */
-    footer {
-      background: #111827;
-      color: #9ca3af;
-      text-align: center;
-      padding: 36px 20px;
-      font-size: 13px;
-      margin-top: 40px;
-    }
-
-    footer strong {
-      color: var(--white);
-      font-size: 15px;
-      display: block;
-      margin-bottom: 6px;
-    }
-
-    @media (max-width: 900px) {
-      .hero-inner {
-        grid-template-columns: 1fr;
-      }
-      .hero-copy {
-        text-align: center;
-      }
-      .hero-buttons {
-        justify-content: center;
-      }
-      .video-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 768px) {
-      .quick-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .quick-item:nth-child(2) {
-        border-right: none;
-      }
-      .quick-item:nth-child(1),
-      .quick-item:nth-child(2) {
-        border-bottom: 1px solid var(--border);
-      }
-      .about-grid,
-      .location-card {
-        grid-template-columns: 1fr;
-      }
-      nav {
-        font-size: 13px;
-        gap: 12px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>기독교대한성결교회 새에덴교회 | 경기광주</title>
+<meta name="description" content="경기도 광주시 회안대로 102-5 (매산동) 기독교대한성결교회 새에덴교회 공식 홈페이지입니다. 주일예배, 모바일 웹주보, 행복 웹전도지, 말씀찬양 및 매일 묵상 영상을 만나보세요.">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+    font-size: 16.5px;
+    line-height: 1.75;
+    color: #1f2937;
+    background-color: #f3f4f6;
+  }
+  a { text-decoration: none; color: inherit; }
+
+  /* 상단 헤더 */
+  .site-header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+    color: #ffffff;
+    text-align: center;
+    padding: 28px 16px 22px;
+  }
+  .site-header .denom {
+    font-size: 14.5px;
+    letter-spacing: 1.2px;
+    opacity: 0.92;
+  }
+  .site-header h1 {
+    margin: 6px 0 8px;
+    font-size: 32px;
+    letter-spacing: 3px;
+  }
+  .site-header .motto-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 15.5px;
+    font-weight: 600;
+  }
+
+  /* 상단 내비게이션 */
+  .top-nav {
+    background: #ffffff;
+    border-bottom: 2px solid #dbeafe;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  .top-nav-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    padding: 6px 8px;
+  }
+  .top-nav a {
+    padding: 9px 14px;
+    font-size: 15px;
+    font-weight: bold;
+    color: #1e3a8a;
+    border-radius: 8px;
+    transition: background 0.2s;
+  }
+  .top-nav a:hover {
+    background: #eff6ff;
+  }
+
+  /* 메인 컨테이너 */
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 20px 14px 48px;
+  }
+
+  /* 카드 공통 */
+  .card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 26px 20px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+  .section-title {
+    font-size: 22px;
+    font-weight: bold;
+    color: #1e3a8a;
+    border-left: 5px solid #1d4ed8;
+    padding-left: 12px;
+    margin: 0 0 18px;
+  }
+
+  /* 히어로 성전 사진 */
+  .hero-section {
+    text-align: center;
+  }
+  .church-photo {
+    width: 100%;
+    max-width: 720px;
+    height: auto;
+    display: block;
+    margin: 0 auto 18px;
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  }
+  .hero-greeting {
+    max-width: 680px;
+    margin: 0 auto 20px;
+    font-size: 17px;
+    color: #334155;
+    line-height: 1.85;
+  }
+  .quick-btns {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 10px;
+  }
+  .q-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 185px;
+    padding: 13px 20px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #ffffff;
+    transition: transform 0.15s, opacity 0.15s;
+  }
+  .q-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+  .btn-jubo { background: #1d4ed8; }
+  .btn-letter { background: #ea580c; }
+  .btn-youtube { background: #dc2626; }
+
+  /* 비전 그리드 */
+  .motto-banner {
+    background: #fefce8;
+    border: 2px solid #facc15;
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+    margin-bottom: 18px;
+  }
+  .motto-banner .sub {
+    font-size: 14.5px;
+    font-weight: bold;
+    color: #a16207;
+  }
+  .motto-banner .main {
+    font-size: 23px;
+    font-weight: bold;
+    color: #1e3a8a;
+    margin: 4px 0 6px;
+  }
+  .motto-banner .vision2030 {
+    font-size: 16px;
+    color: #334155;
+    margin: 0;
+  }
+  .vision-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+  }
+  .vision-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1e3a8a;
+    text-align: center;
+  }
+  .vision-item span {
+    display: block;
+    font-size: 13.5px;
+    color: #2563eb;
+    margin-bottom: 4px;
+  }
+
+  /* 미디어 섹션 */
+  .media-subtitle {
+    font-size: 18px;
+    font-weight: bold;
+    color: #1e40af;
+    margin: 0 0 10px;
+  }
+  .video-16x9 {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #000000;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    margin-bottom: 26px;
+  }
+  .video-16x9 iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .shorts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-bottom: 22px;
+  }
+  .shorts-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 14px;
+    text-align: center;
+  }
+  .shorts-card h3 {
+    margin: 0 0 10px;
+    font-size: 17px;
+    color: #1e3a8a;
+  }
+  .shorts-caption {
+    margin: 10px 0 0;
+    font-size: 14.5px;
+    color: #475569;
+  }
+  .video-9x16 {
+    position: relative;
+    width: 100%;
+    max-width: 310px;
+    margin: 0 auto;
+    padding-top: 177.78%;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #000000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  }
+  .video-9x16 iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .yt-all-wrap {
+    text-align: center;
+    margin-top: 10px;
+  }
+  .yt-all-btn {
+    display: inline-block;
+    background: #dc2626;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 13px 26px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(220, 38, 38, 0.25);
+  }
+  .yt-all-btn:hover { background: #b91c1c; }
+
+  /* 예배 시간 표 */
+  .info-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 16px;
+  }
+  .info-table th, .info-table td {
+    border-bottom: 1px solid #e2e8f0;
+    padding: 12px 10px;
+    text-align: left;
+  }
+  .info-table th {
+    background: #eff6ff;
+    color: #1e3a8a;
+    font-weight: bold;
+  }
+  .info-table td.worship-name {
+    font-weight: bold;
+    color: #1e3a8a;
+    white-space: nowrap;
+  }
+
+  /* 섬기는 분들 */
+  .staff-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+  }
+  .staff-card {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    padding: 16px 12px;
+    text-align: center;
+  }
+  .staff-card .role {
+    font-size: 14.5px;
+    color: #1d4ed8;
+    font-weight: bold;
+  }
+  .staff-card .name {
+    font-size: 19px;
+    font-weight: bold;
+    color: #1f2937;
+    margin-top: 4px;
+  }
+
+  /* 교회 소식 및 헌금 */
+  .notice-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+  .notice-box h3 {
+    margin: 0 0 8px;
+    font-size: 17.5px;
+    color: #1e3a8a;
+  }
+  .notice-box ul {
+    margin: 0;
+    padding-left: 20px;
+  }
+  .notice-box li {
+    margin-bottom: 6px;
+  }
+  .account-box {
+    background: #eff6ff;
+    border: 2px solid #60a5fa;
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+  }
+  .account-title {
+    font-size: 16.5px;
+    font-weight: bold;
+    color: #1e40af;
+  }
+  .account-num {
+    font-size: 20px;
+    font-weight: bold;
+    color: #1e3a8a;
+    margin: 8px 0 12px;
+  }
+  .copy-btn {
+    background: #1d4ed8;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 22px;
+    font-size: 15.5px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .copy-btn:hover { background: #1e40af; }
+
+  /* 오시는 길 */
+  .location-list p {
+    margin: 8px 0;
+    font-size: 16.5px;
+  }
+  .bus-badge {
+    display: inline-block;
+    background: #e0f2fe;
+    color: #0369a1;
+    font-weight: bold;
+    padding: 2px 10px;
+    border-radius: 6px;
+    margin: 2px 4px 2px 0;
+    font-size: 15px;
+  }
+  .contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .call-btn {
+    display: inline-block;
+    background: #15803d;
+    color: #ffffff;
+    font-size: 15.5px;
+    font-weight: bold;
+    padding: 11px 18px;
+    border-radius: 8px;
+  }
+  .call-btn:hover { background: #166534; }
+
+  /* 푸터 */
+  .site-footer {
+    background: #1e293b;
+    color: #e2e8f0;
+    text-align: center;
+    padding: 24px 16px;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+  .site-footer strong { color: #ffffff; }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(15, 23, 42, 0.92);
+    color: #ffffff;
+    padding: 11px 20px;
+    border-radius: 24px;
+    font-size: 15px;
+    display: none;
+    z-index: 9999;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 600px) {
+    .site-header h1 { font-size: 27px; }
+    .card { padding: 20px 14px; }
+    .q-btn { width: 100%; }
+    .info-table { font-size: 15px; }
+  }
+</style>
 </head>
 <body>
 
-  <!-- 상단 헤더 -->
-  <header>
-    <div class="nav-container">
-      <a href="#" class="logo">
-        <div class="logo-badge">+</div>
-        <div class="logo-text-wrap">
-          <span class="logo-sub">기독교대한성결교회</span>
-          <span class="logo-title">새에덴교회</span>
-        </div>
-      </a>
-      <nav>
-        <a href="#jubo">주보·묵상</a>
-        <a href="#sermon">말씀·찬양</a>
-        <a href="#about">교회소개</a>
-        <a href="#worship">예배안내</a>
-        <a href="#location">오시는길</a>
-      </nav>
-    </div>
-  </header>
+<header class="site-header">
+  <div class="denom">기독교대한성결교회</div>
+  <h1>새에덴교회</h1>
+  <div class="motto-badge">2026년 표어 · “하늘이 열리는 365일” (창세기 28:12)</div>
+</header>
 
-  <!-- 교회 사진 중심 히어로 섹션 -->
-  <section class="hero">
-    <div class="hero-inner">
-      <div class="hero-photo-box">
-        <img src="성전.jpg" alt="기독교대한성결교회 새에덴교회 성전" onerror="this.parentElement.style.display='none'" />
-        <div class="hero-photo-caption">기독교대한성결교회 새에덴교회 · 경기도 광주시 회안대로 102-5</div>
-      </div>
-
-      <div class="hero-copy">
-        <div class="hero-pill">기독교대한성결교회 · 경기도 광주시 매산동</div>
-        <div class="hero-motto">2026년 표어: “하늘이 열리는 365일” (창 28:12)</div>
-        <h1>하나님의 사랑을 전하는<br />새에덴교회에 오신 것을 환영합니다</h1>
-        <p>말씀과 성령의 능력으로 제자가 되어<br />2030 비전을 이루는 생명의 공동체입니다.</p>
-        <div class="hero-buttons">
-          <a href="jubo.html" class="btn-jubo">📖 이번 주 주보 · 아침묵상 · 성막기도</a>
-          <a href="#sermon" class="btn-outline">▶ 말씀·찬양 보기</a>
-          <a href="#daily-meditation" class="btn-outline">☀️ 스펄전 아침묵상</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 퀵 메뉴 -->
-  <div class="quick-bar">
-    <div class="quick-grid">
-      <a href="jubo.html" class="quick-item">
-        <span class="quick-icon">📖</span>
-        <span class="quick-label">주보 · 묵상</span>
-      </a>
-      <a href="#worship" class="quick-item">
-        <span class="quick-icon">⛪</span>
-        <span class="quick-label">예배시간</span>
-      </a>
-      <a href="#sermon" class="quick-item">
-        <span class="quick-icon">▶️</span>
-        <span class="quick-label">말씀 · 찬양</span>
-      </a>
-      <a href="#location" class="quick-item">
-        <span class="quick-icon">📍</span>
-        <span class="quick-label">오시는 길</span>
-      </a>
-    </div>
+<nav class="top-nav">
+  <div class="top-nav-inner">
+    <a href="#vision">교회 비전</a>
+    <a href="#media">말씀·찬양</a>
+    <a href="#worship">예배 안내</a>
+    <a href="#staff">섬기는 분들</a>
+    <a href="#news">교회 소식</a>
+    <a href="#location">오시는 길</a>
   </div>
+</nav>
 
-  <!-- 이번 주 온라인 주보 섹션 -->
-  <section id="jubo" class="section">
-    <div class="jubo-card">
-      <div class="jubo-info">
-        <h3>📱 모바일 주일 주보 &amp; 주간 스펄전 아침묵상</h3>
-        <p>주일예배 순서, 교회 소식, 매일 아침묵상과 성막기도 가이드를 스마트폰에서 바로 확인하세요.</p>
-      </div>
-      <a href="jubo.html" class="jubo-link-btn">온라인 주보 열기 →</a>
+<main class="wrap">
+
+  <!-- 히어로 & 바로가기 -->
+  <section class="card hero-section">
+    <img src="성전.jpg" alt="기독교대한성결교회 새에덴교회 성전 전경" class="church-photo" onerror="this.style.display='none'">
+    <p class="hero-greeting">
+      할렐루야! 기독교대한성결교회 <strong>새에덴교회</strong>에 오신 모든 분들을 주님의 이름으로 환영하고 축복합니다.<br>
+      하나님의 말씀과 성령의 능력 안에서 예배의 감격과 삶의 회복을 누리는 생명의 공동체입니다.
+    </p>
+    <div class="quick-btns">
+      <a href="jubo.html" class="q-btn btn-jubo">📖 이번 주 모바일 주보</a>
+      <a href="letter.html" class="q-btn btn-letter">💌 행복 웹전도지</a>
+      <a href="https://www.youtube.com/channel/UCteLb8TDjl3e_s6Y9j4Sw_A" target="_blank" rel="noopener noreferrer" class="q-btn btn-youtube">▶ 공식 유튜브 채널</a>
     </div>
   </section>
 
-  <!-- 유튜브 말씀·묵상·찬양 3개 섹션 -->
-  <section id="sermon" class="section">
-    <div class="section-header">
-      <span class="section-tag">ONLINE WORSHIP &amp; MEDITATION</span>
-      <h2 class="section-title">말씀 · 아침묵상 · 은혜의 찬양</h2>
-      <p class="section-desc">새에덴교회 유튜브 채널의 주일 설교, 매일 말씀묵상, 은혜의 찬양을 함께 나눕니다.</p>
+  <!-- 2026 표어 및 비전 -->
+  <section id="vision" class="card">
+    <h2 class="section-title">2026년 표어 및 교회 비전</h2>
+    <div class="motto-banner">
+      <div class="sub">2026년 교회 표어</div>
+      <div class="main">“하늘이 열리는 365일” (창세기 28:12)</div>
+      <p class="vision2030">말씀과 성령의 능력으로 제자가 되어 2030 비전을 이루는 생명의 공동체 (마 28:18-20)</p>
+    </div>
+    <div class="vision-grid">
+      <div class="vision-item"><span>VISION 01</span>복음의 능력을 회복하는 교회</div>
+      <div class="vision-item"><span>VISION 02</span>잃어버린 영혼을 구원하는 교회</div>
+      <div class="vision-item"><span>VISION 03</span>축복의 선교지로 영광을 돌리는 교회</div>
+      <div class="vision-item"><span>VISION 04</span>하나님의 역사를 기대하는 교회</div>
+    </div>
+  </section>
+
+  <!-- 말씀 · 찬양 -->
+  <section id="media" class="card">
+    <h2 class="section-title">말씀 · 찬양</h2>
+
+    <div class="media-subtitle">🎵 대표 말씀찬양 · 말씀이 육신이 되어 (1미터의 사랑)</div>
+    <div class="video-16x9">
+      <iframe
+        src="https://www.youtube.com/embed/FGkHXBnk_bE"
+        title="말로만 하는 사랑은 춥습니다 | 말씀이 육신이 되어 (요 1:14, 3:16) CCM 말씀찬양"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen>
+      </iframe>
     </div>
 
-    <div class="video-grid">
-      <!-- 1. 주일 강단 설교 (재생목록 자동 연동) -->
-      <div class="video-card">
-        <div class="video-card-head">
-          <span class="video-badge">주일 강단 말씀</span>
-          <h3>주일예배 강단 설교</h3>
-          <p>강단에서 선포되는 생명의 말씀</p>
-        </div>
-        <div class="video-wrapper">
+    <div class="shorts-grid">
+      <div class="shorts-card">
+        <h3>🎙️ 주일 강단 설교 (최신 자동 연동)</h3>
+        <div class="video-9x16">
           <iframe
             src="https://www.youtube.com/embed/videoseries?list=PLJyLIOJ6ddOM"
-            title="새에덴교회 주일 강단 설교"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            title="새에덴교회 설교"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowfullscreen>
           </iframe>
         </div>
-        <div class="video-footer">
-          <span>경기광주 새에덴교회</span>
-          <a href="https://www.youtube.com/playlist?list=PLJyLIOJ6ddOM" target="_blank" rel="noopener">재생목록 전체보기 →</a>
-        </div>
+        <p class="shorts-caption">설교 재생목록의 최신 영상이 자동으로 표시됩니다.</p>
       </div>
 
-      <!-- 2. 매일 말씀묵상 - 스펄전의 아침묵상 -->
-      <div id="daily-meditation" class="video-card">
-        <div class="video-card-head">
-          <span class="video-badge">매일 말씀묵상</span>
-          <h3>스펄전의 아침묵상</h3>
-          <p>하루를 여는 짧고 깊은 복음 묵상</p>
+      <div class="shorts-card">
+        <h3>☀️ 스펄전의 아침묵상 · 매일 말씀묵상</h3>
+        <div class="video-9x16">
+          <iframe
+            src="https://www.youtube.com/embed/zwGMYBYtuC4"
+            title="기차에 타고도 가방 이고 계신가요? (잠 16:33) #Shorts"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
         </div>
-        <div class="video-wrapper">
-          <a href="https://www.youtube.com/watch?v=xukPP7vqq3w&list=PLUbS0YtRt_pM" target="_blank" rel="noopener" class="yt-thumb-link">
-            <img src="https://i.ytimg.com/vi/xukPP7vqq3w/hqdefault.jpg" alt="노력하라 대신 오라고 하신다(마 11:28) | 스펄전의 아침묵상 #Shorts" />
-            <div class="yt-thumb-overlay">
-              <div class="yt-thumb-title">노력하라 대신 오라고 하신다(마 11:28) | 스펄전의 아침묵상 #Shorts</div>
-              <div class="yt-play-btn"></div>
-              <div class="yt-watch-badge">▶ YouTube에서 바로 재생</div>
-            </div>
-          </a>
-        </div>
-        <div class="video-footer">
-          <span>스펄전의 아침묵상</span>
-          <a href="https://www.youtube.com/playlist?list=PLUbS0YtRt_pM" target="_blank" rel="noopener">아침묵상 전체보기 →</a>
-        </div>
-      </div>
-
-      <!-- 3. 은혜의 찬양 & 워십 -->
-      <div id="praise" class="video-card">
-        <div class="video-card-head">
-          <span class="video-badge">은혜의 찬양</span>
-          <h3>새에덴 말씀 찬양 &amp; 워십</h3>
-          <p>말씀의 은혜를 고백하는 경배와 찬양</p>
-        </div>
-        <div class="video-wrapper">
-          <a href="https://www.youtube.com/watch?v=m8EYGxhYBJ8" target="_blank" rel="noopener" class="yt-thumb-link">
-            <img src="https://i.ytimg.com/vi/m8EYGxhYBJ8/hqdefault.jpg" alt="나를 보시며 감격의 춤 추시는 주 | 한숨을 노래로 바꾸시는 주님 (습 3:14-17) CCM 말씀찬양" />
-            <div class="yt-thumb-overlay">
-              <div class="yt-thumb-title">나를 보시며 감격의 춤 추시는 주 | 한숨을 노래로 바꾸시는 주님 (습 3:14-17)</div>
-              <div class="yt-play-btn"></div>
-              <div class="yt-watch-badge">▶ YouTube에서 바로 재생</div>
-            </div>
-          </a>
-        </div>
-        <div class="video-footer">
-          <span>새에덴 워십 찬양</span>
-          <a href="https://www.youtube.com/playlist?list=PLRfRhw4yEitY" target="_blank" rel="noopener">말씀과 찬양 보기 →</a>
-        </div>
+        <p class="shorts-caption">기차에 타고도 가방 이고 계신가요? (잠 16:33) #Shorts</p>
       </div>
     </div>
 
-    <!-- 경기광주 새에덴교회 유튜브 최신 영상 전체보기 버튼 -->
-    <div style="text-align: center; margin-top: 28px;">
-      <a href="https://www.youtube.com/channel/UCteLb8TDjl3e_s6Y9j4Sw_A" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; background: #dc2626; color: #ffffff; padding: 14px 28px; border-radius: 999px; font-weight: 700; font-size: 1rem; text-decoration: none; box-shadow: 0 6px 18px rgba(220, 38, 38, 0.22);">
-        <span>▶ 경기광주 새에덴교회 유튜브 최신 영상 전체보기</span>
+    <div class="yt-all-wrap">
+      <a href="https://www.youtube.com/channel/UCteLb8TDjl3e_s6Y9j4Sw_A" target="_blank" rel="noopener noreferrer" class="yt-all-btn">
+        경기광주 새에덴교회 유튜브 최신 영상 전체보기
       </a>
-    </div>
-  </section>
-
-  <!-- 교회 소개 및 목회 비전 -->
-  <section id="about" class="section">
-    <div class="section-header">
-      <span class="section-tag">ABOUT CHURCH</span>
-      <h2 class="section-title">교회 소개 및 목회 비전</h2>
-      <p class="section-desc">1992년 창립 이래 지역과 열방을 섬기는 복음의 공동체</p>
-    </div>
-
-    <div class="about-grid">
-      <div class="card-box">
-        <h3>담임목사 환영 인사</h3>
-        <p>새에덴교회 홈페이지를 찾아주신 모든 분을 주님의 이름으로 환영하고 축복합니다.</p>
-        <p>우리 교회는 기독교대한성결교회 소속으로, 오직 성경과 십자가 복음 위에 굳게 서서 한 영혼을 그리스도의 온전한 제자로 세우는 일에 마음을 다하고 있습니다.</p>
-        <p>지친 삶의 자리에서 참된 쉼과 회복이 필요하신 분들, 말씀과 기도로 인생의 방향을 찾고자 하시는 모든 분께 새에덴교회의 문은 언제나 활짝 열려 있습니다.</p>
-        <div class="pastor-sign">기독교대한성결교회 새에덴교회 담임목사 한상봉</div>
-      </div>
-
-      <div class="card-box">
-        <h3>새에덴 4대 핵심 비전</h3>
-        <ul class="vision-list">
-          <li>
-            <strong>1. 복음의 능력을 회복하는 교회</strong>
-            성령의 임재와 말씀의 능력이 살아 숨 쉬는 예배를 드립니다.
-          </li>
-          <li>
-            <strong>2. 잃어버린 영혼을 구원하는 교회</strong>
-            매일의 말씀 묵상과 복음 전도로 구원의 역사를 이룹니다.
-          </li>
-          <li>
-            <strong>3. 축복의 선교지로 영광을 돌리는 교회</strong>
-            성막기도와 중보기도로 가정과 교회, 열방의 부흥을 구합니다.
-          </li>
-          <li>
-            <strong>4. 하나님의 역사를 기대하는 교회</strong>
-            말씀과 성령의 능력으로 제자가 되어 2030 비전을 이룹니다.
-          </li>
-        </ul>
-      </div>
     </div>
   </section>
 
   <!-- 예배 안내 -->
-  <section id="worship" class="section">
-    <div class="section-header">
-      <span class="section-tag">WORSHIP SCHEDULE</span>
-      <h2 class="section-title">예배 및 기도회 안내</h2>
-      <p class="section-desc">하나님께 나아가는 은혜의 시간입니다.</p>
+  <section id="worship" class="card">
+    <h2 class="section-title">예배 시간 안내</h2>
+    <table class="info-table">
+      <thead>
+        <tr>
+          <th>예배 구분</th>
+          <th>시간</th>
+          <th>인도</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="worship-name">주일 오전예배</td>
+          <td>일요일 오전 11:00</td>
+          <td>한상봉 담임목사</td>
+        </tr>
+        <tr>
+          <td class="worship-name">주일 오후예배</td>
+          <td>일요일 오후 1:00</td>
+          <td>김진숙 전도사</td>
+        </tr>
+        <tr>
+          <td class="worship-name">수요 기도회</td>
+          <td>수요일 오전 11:00</td>
+          <td>한상봉 담임목사</td>
+        </tr>
+        <tr>
+          <td class="worship-name">금요 기도회</td>
+          <td>금요일 오전 11:00</td>
+          <td>한상봉 담임목사</td>
+        </tr>
+        <tr>
+          <td class="worship-name">매일 새벽기도회</td>
+          <td>매일 오전 5:00</td>
+          <td>한상봉 담임목사</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 섬기는 분들 -->
+  <section id="staff" class="card">
+    <h2 class="section-title">섬기는 분들</h2>
+    <div class="staff-grid">
+      <div class="staff-card">
+        <div class="role">담임목사</div>
+        <div class="name">한상봉</div>
+      </div>
+      <div class="staff-card">
+        <div class="role">전도사</div>
+        <div class="name">김진숙</div>
+      </div>
+      <div class="staff-card">
+        <div class="role">협동장로</div>
+        <div class="name">이종대</div>
+      </div>
+      <div class="staff-card">
+        <div class="role">반주자</div>
+        <div class="name">한예진</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 교회 소식 및 헌금 계좌 -->
+  <section id="news" class="card">
+    <h2 class="section-title">교회 소식 및 온라인 헌금</h2>
+    <div class="notice-box">
+      <h3>📢 12월 주요 일정 및 안내</h3>
+      <ul>
+        <li>새로 나오신 분들을 주님 안에서 진심으로 환영합니다.</li>
+        <li><strong>대강절 예배:</strong> 11/29, 12/6, 12/13, 12/20</li>
+        <li><strong>성탄축하예배:</strong> 12월 25일(금)</li>
+        <li><strong>송구영신예배:</strong> 12월 31일(목) / 1월 1일(금) 오전 11:00</li>
+        <li>이번 주 주보와 매일 스펄전 아침묵상·성막형 기도는 상단 <strong>[이번 주 모바일 주보]</strong>에서 보실 수 있습니다.</li>
+      </ul>
     </div>
 
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>예배 / 집회명</th>
-            <th>시간</th>
-            <th>인도 / 장소</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>주일 오전예배</strong></td>
-            <td>일요일 오전 11:00</td>
-            <td>한상봉 담임목사 · 본당 대예배실</td>
-          </tr>
-          <tr>
-            <td><strong>주일 오후예배</strong></td>
-            <td>일요일 오후 1:00</td>
-            <td>김진숙 전도사 · 본당 대예배실</td>
-          </tr>
-          <tr>
-            <td><strong>수요 기도회</strong></td>
-            <td>수요일 오전 11:00</td>
-            <td>한상봉 담임목사 · 본당 대예배실</td>
-          </tr>
-          <tr>
-            <td><strong>금요 기도회</strong></td>
-            <td>금요일 오전 11:00</td>
-            <td>한상봉 담임목사 · 본당 대예배실</td>
-          </tr>
-          <tr>
-            <td><strong>매일 새벽기도회</strong></td>
-            <td>매일 오전 5:00</td>
-            <td>한상봉 담임목사 · 본당 대예배실</td>
-          </tr>
-        </tbody>
-      </table>
+    <div class="account-box">
+      <div class="account-title">온라인 헌금 계좌 안내</div>
+      <div class="account-num">농협 093-01-086130<br><span style="font-size:16px; font-weight:normal;">(예금주: 새에덴교회)</span></div>
+      <button type="button" class="copy-btn" onclick="copyAccount()">📋 계좌번호 복사하기</button>
     </div>
   </section>
 
   <!-- 오시는 길 -->
-  <section id="location" class="section">
-    <div class="section-header">
-      <span class="section-tag">LOCATION &amp; CONTACT</span>
-      <h2 class="section-title">오시는 길 안내</h2>
-      <p class="section-desc">경기도 광주시 매산동에 위치하고 있습니다.</p>
-    </div>
-
-    <div class="location-card">
-      <div>
-        <div class="loc-item">
-          <strong>교회 주소</strong>
-          <span>경기도 광주시 회안대로 102-5 (매산동) · 교회 앞 주차 가능</span>
-        </div>
-        <div class="loc-item">
-          <strong>목회실 직통 연락처</strong>
-          <span>010-4280-9934, 010-9891-9937</span>
-        </div>
-        <div class="loc-item">
-          <strong>버스 노선</strong>
-          <span>20번, 60번, 34-1번, 1117번, 1113번</span>
-        </div>
-        <div class="loc-item">
-          <strong>온라인 헌금 계좌</strong>
-          <span>농협 093-01-086130 (예금주: 새에덴교회)</span>
-        </div>
-      </div>
-
-      <div class="map-actions">
-        <a href="https://map.naver.com/p/search/경기도%20광주시%20회안대로%20102-5" target="_blank" rel="noopener" class="map-btn map-naver">네이버 지도로 위치 보기</a>
-        <a href="https://map.kakao.com/link/search/경기도 광주시 회안대로 102-5" target="_blank" rel="noopener" class="map-btn map-kakao">카카오맵으로 위치 보기</a>
-        <a href="https://www.youtube.com/channel/UCteLb8TDjl3e_s6Y9j4Sw_A" target="_blank" rel="noopener" class="map-btn map-youtube">새에덴교회 유튜브 공식 채널</a>
+  <section id="location" class="card">
+    <h2 class="section-title">오시는 길 · 목회실 연락처</h2>
+    <div class="location-list">
+      <p><strong>주소:</strong> 경기도 광주시 회안대로 102-5 (매산동) · 교회 앞 주차 가능</p>
+      <p>
+        <strong>대중교통 버스:</strong><br>
+        <span class="bus-badge">20번</span>
+        <span class="bus-badge">60번</span>
+        <span class="bus-badge">34-1번</span>
+        <span class="bus-badge">1117번</span>
+        <span class="bus-badge">1113번</span>
+      </p>
+      <p><strong>목회실 직통 연락처:</strong></p>
+      <div class="contact-row">
+        <a href="tel:010-4280-9934" class="call-btn">📞 010-4280-9934</a>
+        <a href="tel:010-9891-9937" class="call-btn">📞 010-9891-9937</a>
       </div>
     </div>
   </section>
 
-  <!-- 하단 푸터 -->
-  <footer>
-    <strong>기독교대한성결교회 새에덴교회</strong>
-    경기도 광주시 회안대로 102-5 (매산동) · 담임목사 한상봉<br />
-    목회실: 010-4280-9934, 010-9891-9937<br />
-    © 1992–2026 Saeeden Church. All rights reserved.
-  </footer>
+</main>
+
+<footer class="site-footer">
+  <strong>기독교대한성결교회 새에덴교회</strong><br>
+  경기도 광주시 회안대로 102-5 (매산동) · 교회 앞 주차 가능<br>
+  목회실 직통: 010-4280-9934 · 010-9891-9937<br>
+  온라인 헌금: 농협 093-01-086130 (예금주: 새에덴교회)<br>
+  공식 주소: https://saeedench1992.saeedench1992.workers.dev
+</footer>
+
+<div id="toast" class="toast"></div>
+
+<script>
+  function showToast(msg) {
+    var toast = document.getElementById('toast');
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.style.display = 'block';
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(function() {
+      toast.style.display = 'none';
+    }, 2400);
+  }
+
+  function copyAccount() {
+    var acct = '093-01-086130';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(acct).then(function() {
+        showToast('헌금 계좌번호가 복사되었습니다: ' + acct);
+        alert('농협 계좌번호가 복사되었습니다.\n' + acct + ' (예금주: 새에덴교회)');
+      }).catch(function() {
+        fallbackCopy(acct);
+      });
+    } else {
+      fallbackCopy(acct);
+    }
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast('헌금 계좌번호가 복사되었습니다: ' + text);
+    } catch (e) {
+      alert('계좌번호: ' + text + ' (예금주: 새에덴교회)');
+    }
+    document.body.removeChild(ta);
+  }
+</script>
 
 </body>
 </html>
